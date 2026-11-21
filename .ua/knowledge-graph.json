@@ -1,0 +1,975 @@
+{
+  "version": "1.0.0",
+  "kind": "codebase",
+  "project": {
+    "name": "vtu-cse-vault-ai",
+    "languages": ["javascript", "jsx", "css", "objective-c++", "html", "json"],
+    "frameworks": [
+      "React 18",
+      "Vite 6",
+      "Tailwind CSS 3",
+      "Express 4",
+      "marked",
+      "lucide-react",
+      "multer",
+      "pdf-parse",
+      "CoreBluetooth",
+      "LM Studio / llama.cpp (OpenAI-compatible API)"
+    ],
+    "description": "A 100% offline, zero-telemetry AI exam tutor and RAG study assistant for VTU B.E./B.Tech CSE (2022 CBCS scheme, semesters 1-8), with a local hybrid BM25 + embedding search vault, an offline handwriting studio, and a native CoreBluetooth bridge for the Huion Note X10 smart notebook.",
+    "analyzedAt": "2026-11-21T00:00:00.000Z",
+    "gitCommitHash": "initial-analysis"
+  },
+  "nodes": [
+    {
+      "id": "service:browser-ui",
+      "type": "service",
+      "name": "React Browser UI (Vite dev server :5173)",
+      "summary": "The single-page frontend served by Vite in development (127.0.0.1:5173) or by Express as static files in production. Four tabs: Chat, Syllabus, Notes, Vault.",
+      "tags": ["frontend", "react", "vite", "loopback"],
+      "complexity": "complex"
+    },
+    {
+      "id": "service:express-server",
+      "type": "service",
+      "name": "Local Express API (127.0.0.1:3456)",
+      "summary": "Node/Express server bound strictly to 127.0.0.1. Owns the chat SSE stream, RAG engine, document uploads, syllabus data, Huion bridge lifecycle and static production frontend.",
+      "tags": ["backend", "express", "loopback", "api"],
+      "complexity": "complex"
+    },
+    {
+      "id": "service:lm-studio",
+      "type": "service",
+      "name": "LM Studio / llama.cpp (localhost:1234/v1)",
+      "summary": "External local OpenAI-compatible inference server. Supplies chat completions (streamed) and optional embeddings. Discovered at runtime via GET /models; no data leaves the machine.",
+      "tags": ["llm", "local-inference", "embeddings", "openai-compatible"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:huion-native-bridge",
+      "type": "service",
+      "name": "Native CoreBluetooth child process",
+      "summary": "Compiled Objective-C++ helper at native/huion-bridge/huion-bridge that scans, connects, probes GATT characteristics and emits newline-delimited JSON events (packets, stroke points, battery) to stdout.",
+      "tags": ["bluetooth", "corebluetooth", "native", "huion"],
+      "complexity": "complex"
+    },
+    {
+      "id": "service:huion-x10",
+      "type": "service",
+      "name": "Huion Note X10 smart notebook (BLE peripheral)",
+      "summary": "Physical Bluetooth Low Energy pen/notebook. Known services include 180A, 180F, FFE0/FFE1/FFE2, 6E400001-B5A3-F393-E0A9-E50E24DCCA9E and FE00/FE01/FE02.",
+      "tags": ["hardware", "ble", "pen", "ink"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:browser-localstorage",
+      "type": "service",
+      "name": "Browser localStorage",
+      "summary": "Client-side persistence for chat sessions (vtu_cse_chat_sessions_v1), LM Studio URL (vtu_lm_studio_url) and note strokes (vtu_note_studio_strokes_v2).",
+      "tags": ["persistence", "localstorage", "privacy"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "src/main.jsx",
+      "summary": "React entry point. Mounts <App /> into #root with StrictMode and imports the global Tailwind stylesheet.",
+      "tags": ["entry-point", "react", "bootstrap"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/main.jsx:createRoot",
+      "type": "function",
+      "name": "createRoot bootstrap",
+      "filePath": "src/main.jsx",
+      "lineRange": [1, 10],
+      "summary": "Creates the React root on the #root DOM node and renders <App /> inside StrictMode.",
+      "tags": ["bootstrap", "react"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "src/App.jsx",
+      "lineRange": [1, 1828],
+      "summary": "Root React component and entire chat/syllabus/vault experience. Holds session state, VTU filters, exam mode, LM Studio settings, document vault UI, SSE streaming and mounts NoteStudio for the Notes tab.",
+      "tags": ["react-component", "chat", "state", "sse", "ui"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "src/App.jsx",
+      "lineRange": [119, 1828],
+      "summary": "Default-exported root component. Owns all global UI state (activeTab, sessions, filters, examMode, lmStudioUrl, customDocs) and renders the header, four tabs, settings modal and NoteStudio.",
+      "tags": ["react-component", "root", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/App.jsx:fetchSyllabus",
+      "type": "function",
+      "name": "fetchSyllabus",
+      "filePath": "src/App.jsx",
+      "lineRange": [227, 235],
+      "summary": "GETs /api/syllabus and stores the full VTU 2022 CSE syllabus in component state for the Syllabus Explorer.",
+      "tags": ["data-fetch", "syllabus"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/App.jsx:fetchStatus",
+      "type": "function",
+      "name": "fetchStatus",
+      "filePath": "src/App.jsx",
+      "lineRange": [237, 253],
+      "summary": "Calls GET /api/status?baseUrl=... to detect LM Studio connectivity, available chat/embedding models and RAG statistics; updates the connection badge.",
+      "tags": ["data-fetch", "status", "model-detection"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/App.jsx:fetchDocuments",
+      "type": "function",
+      "name": "fetchDocuments",
+      "filePath": "src/App.jsx",
+      "lineRange": [255, 263],
+      "summary": "Loads the list of indexed user documents from GET /api/documents for the Vault tab.",
+      "tags": ["data-fetch", "rag-vault"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/App.jsx:sendQuestion",
+      "type": "function",
+      "name": "sendQuestion",
+      "filePath": "src/App.jsx",
+      "lineRange": [347, 516],
+      "summary": "Core chat pipeline: appends user message and placeholder assistant message, POSTs to /api/chat, then reads the SSE stream and incrementally applies 'sources', 'reasoning', 'token' and 'error' events to local session state. Uses AbortController for Stop.",
+      "tags": ["chat", "sse", "streaming", "abort-controller", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/App.jsx:handleFileUpload",
+      "type": "function",
+      "name": "handleFileUpload",
+      "filePath": "src/App.jsx",
+      "lineRange": [519, 556],
+      "summary": "Builds FormData with a PDF/TXT/MD file plus semester/subject metadata and POSTs it to /api/documents/upload, then refreshes documents and status.",
+      "tags": ["upload", "rag-vault", "formdata"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/App.jsx:handlePasteNoteSubmit",
+      "type": "function",
+      "name": "handlePasteNoteSubmit",
+      "filePath": "src/App.jsx",
+      "lineRange": [558, 596],
+      "summary": "Sends pasted raw notes to /api/documents/upload as text (no file) so they are chunked and indexed into the local RAG vault.",
+      "tags": ["upload", "rag-vault", "notes"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/App.jsx:createNewSession",
+      "type": "function",
+      "name": "createNewSession",
+      "filePath": "src/App.jsx",
+      "lineRange": [303, 317],
+      "summary": "Creates a new local chat session object and switches the active session; all sessions persist to localStorage.",
+      "tags": ["sessions", "localstorage", "chat"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/NoteStudio.jsx",
+      "type": "file",
+      "name": "NoteStudio.jsx",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [1, 1016],
+      "summary": "Freeform-style handwriting canvas with pressure-sensitive pens, paper patterns, zoom/pan, undo/redo, PNG export, live Huion BLE ink via SSE, and an 'Ask AI' export that feeds notes into the chat/RAG pipeline.",
+      "tags": ["react-component", "canvas", "handwriting", "bluetooth", "ui"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:NoteStudio",
+      "type": "function",
+      "name": "NoteStudio",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [56, 1016],
+      "summary": "Default-exported Note Studio component. Manages stroke history as source of truth, three stacked canvases (background, drawing, temp), Huion connection state, bridge log and all toolbar interactions.",
+      "tags": ["react-component", "canvas", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:readStoredNoteStrokes",
+      "type": "function",
+      "name": "readStoredNoteStrokes",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [51, 54],
+      "summary": "Restores and validates saved strokes from localStorage key vtu_note_studio_strokes_v2 via parseStoredStrokes.",
+      "tags": ["persistence", "localstorage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:handleHuionStrokePoint",
+      "type": "function",
+      "name": "handleHuionStrokePoint",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [244, 290],
+      "summary": "Decodes a 'stroke-point' SSE event into canvas coordinates using maxX/maxY calibration, applies pen-speed pressure gain, appends to the live Huion stroke, draws the segment and schedules stroke completion after 450ms idle.",
+      "tags": ["bluetooth", "ink", "coordinates", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:renderAll",
+      "type": "function",
+      "name": "renderAll",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [292, 388],
+      "summary": "Configures all canvases for DPR, draws the selected paper pattern on the background canvas and re-renders the committed stroke history with the current zoom/pan transform.",
+      "tags": ["canvas", "rendering", "zoom-pan"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:buildNoteTranscript",
+      "type": "function",
+      "name": "buildNoteTranscript",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [508, 527],
+      "summary": "Serializes stroke history into a plain-text transcript (one line per stroke with source, pen type, color, bounding box and point count) for AI indexing.",
+      "tags": ["export", "rag-vault", "transcript"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:sendNotesToAi",
+      "type": "function",
+      "name": "sendNotesToAi",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [529, 533],
+      "summary": "One-click 'Ask AI' handler: builds the note transcript and calls the onAskAi prop supplied by App.jsx, which forwards it into sendQuestion and therefore into /api/chat and the RAG vault.",
+      "tags": ["ai-integration", "notes", "core-flow"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/NoteStudio.jsx:huionAction",
+      "type": "function",
+      "name": "huionAction",
+      "filePath": "src/NoteStudio.jsx",
+      "lineRange": [536, 549],
+      "summary": "Generic POST helper for /api/huion/{action} commands (start, stop, scan, connect, disconnect, probe, read-status, ink-decoder).",
+      "tags": ["bluetooth", "api-client"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/noteCanvas.js",
+      "type": "file",
+      "name": "noteCanvas.js",
+      "filePath": "src/noteCanvas.js",
+      "lineRange": [1, 136],
+      "summary": "Pure stroke/canvas utilities: immutable stroke commit, undo/redo stacks, persisted-stroke validation, DPR canvas configuration and pressure-aware variable-width stroke rendering.",
+      "tags": ["canvas", "utilities", "immutability"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/noteCanvas.js:commitStroke",
+      "type": "function",
+      "name": "commitStroke",
+      "filePath": "src/noteCanvas.js",
+      "lineRange": [19, 26],
+      "summary": "Returns a new strokes array with an immutable copy of the completed stroke so live input refs can be reset without losing history.",
+      "tags": ["immutability", "undo-redo"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/noteCanvas.js:parseStoredStrokes",
+      "type": "function",
+      "name": "parseStoredStrokes",
+      "filePath": "src/noteCanvas.js",
+      "lineRange": [44, 78],
+      "summary": "Safely parses localStorage JSON back into bounded stroke objects (max 4096 points per stroke) to prevent malformed or oversized persisted data.",
+      "tags": ["persistence", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/noteCanvas.js:drawStroke",
+      "type": "function",
+      "name": "drawStroke",
+      "filePath": "src/noteCanvas.js",
+      "lineRange": [93, 127],
+      "summary": "Draws a pressure-sensitive, variable-width stroke with pen-style opacity/color and dashed-line support onto a 2D canvas context.",
+      "tags": ["canvas", "rendering", "pressure"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "src/index.css",
+      "lineRange": [1, 122],
+      "summary": "Tailwind directives plus global dark slate theme, custom scrollbars, markdown prose styling and component utility classes used across the UI.",
+      "tags": ["styles", "tailwind", "dark-theme"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/index.js",
+      "type": "file",
+      "name": "server/index.js",
+      "filePath": "server/index.js",
+      "lineRange": [1, 618],
+      "summary": "Express application and process entry point. Defines all REST/SSE routes, the VTU system-prompt builder, LM Studio probing, PDF text extraction, static frontend serving and the 127.0.0.1 listener.",
+      "tags": ["backend", "express", "api", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/index.js:extractPdfText",
+      "type": "function",
+      "name": "extractPdfText",
+      "filePath": "server/index.js",
+      "lineRange": [34, 44],
+      "summary": "Lazily imports pdf-parse/lib/pdf-parse.js and extracts plain text from an uploaded PDF buffer for RAG chunking.",
+      "tags": ["pdf", "ingestion", "rag-vault"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/index.js:checkLmStudioStatus",
+      "type": "function",
+      "name": "checkLmStudioStatus",
+      "filePath": "server/index.js",
+      "lineRange": [49, 83],
+      "summary": "GETs {baseUrl}/models with a 3.5s timeout, splits loaded models into chat vs embedding models and returns connection status plus defaults (openai/gpt-oss-20b, text-embedding-nomic-embed-text-v1.5).",
+      "tags": ["model-detection", "lm-studio", "status"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/index.js:buildVtuSystemPrompt",
+      "type": "function",
+      "name": "buildVtuSystemPrompt",
+      "filePath": "server/index.js",
+      "lineRange": [89, 178],
+      "summary": "Composes the VTU CSE Vault AI persona prompt from the selected exam mode (10mark/short/code/numerical), active semester/subject/module syllabus context and retrieved RAG chunks with citations.",
+      "tags": ["prompt-engineering", "syllabus", "rag", "exam-modes"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:server/ragEngine.js",
+      "type": "file",
+      "name": "ragEngine.js",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [1, 392],
+      "summary": "OfflineRetrieval engine: builds a tokenized BM25 index from syllabus chunks, built-in study guides and user uploads; adds optional local embedding cosine reranking with an on-disk cache.",
+      "tags": ["rag", "bm25", "embeddings", "data-layer"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/ragEngine.js:tokenize",
+      "type": "function",
+      "name": "tokenize",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [31, 38],
+      "summary": "Lowercases, strips non-alphanumeric characters (keeping + # _ -), removes stopwords and short tokens to produce BM25 terms.",
+      "tags": ["nlp", "bm25", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/ragEngine.js:cosineSimilarity",
+      "type": "function",
+      "name": "cosineSimilarity",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [43, 55],
+      "summary": "Computes cosine similarity between the query embedding and cached chunk embeddings for dense semantic reranking.",
+      "tags": ["embeddings", "math", "reranking"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:server/ragEngine.js:OfflineRagEngine",
+      "type": "class",
+      "name": "OfflineRagEngine",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [57, 392],
+      "summary": "Central RAG class. Loads persisted docs/cache, rebuilds BM25 index from syllabus + guides + user chunks, ingests documents, retrieves and reranks top-K chunks, and persists to data/*.json.",
+      "tags": ["rag", "class", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/ragEngine.js:rebuildIndex",
+      "type": "function",
+      "name": "rebuildIndex",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [100, 155],
+      "summary": "Merges syllabus chunks, built-in guides and user-upload chunks; tokenizes each; computes term frequencies, BM25 IDF and average document length.",
+      "tags": ["bm25", "indexing", "rag"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/ragEngine.js:chunkDocumentText",
+      "type": "function",
+      "name": "chunkDocumentText",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [160, 198],
+      "summary": "Splits uploaded text into ~900-character chunks with 180-character overlap, preserving paragraph boundaries and slicing oversized paragraphs.",
+      "tags": ["chunking", "ingestion"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/ragEngine.js:addCustomDocument",
+      "type": "function",
+      "name": "addCustomDocument",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [203, 229],
+      "summary": "Creates a timestamped document record with chunks and metadata, persists it to custom_documents.json and rebuilds the search index.",
+      "tags": ["ingestion", "persistence", "rag-vault"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/ragEngine.js:getEmbeddingVector",
+      "type": "function",
+      "name": "getEmbeddingVector",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [249, 267],
+      "summary": "POSTs text to {lmStudioBaseUrl}/embeddings using the detected local embedding model with a 4s timeout; returns null on failure so lexical search still works.",
+      "tags": ["embeddings", "lm-studio", "graceful-degradation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/ragEngine.js:retrieveRelevantChunks",
+      "type": "function",
+      "name": "retrieveRelevantChunks",
+      "filePath": "server/ragEngine.js",
+      "lineRange": [273, 391],
+      "summary": "Hybrid retrieval: BM25 + VTU metadata boosts (subject, semester, module, explicitly mentioned course codes, user-upload boost), then optional dense embedding cosine reranking, returning top-K cited chunks.",
+      "tags": ["hybrid-search", "bm25", "reranking", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:server/huionBridge.js",
+      "type": "file",
+      "name": "huionBridge.js",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [1, 316],
+      "summary": "Node lifecycle wrapper around the native Huion BLE helper. Spawns the binary, parses newline-delimited JSON events, maintains honest connection phases/stats, broadcasts SSE events and forwards JSON commands over stdin.",
+      "tags": ["bluetooth", "child-process", "sse", "native-integration"],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:server/huionBridge.js:HuionBridgeManager",
+      "type": "class",
+      "name": "HuionBridgeManager",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [34, 316],
+      "summary": "Manages bridge process state, SSE client set, event translation (ble-state, device-found, gatt-ready, handshake-response, raw-packet, stroke-point, battery), diagnostics and command forwarding.",
+      "tags": ["bluetooth", "class", "core-flow"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/huionBridge.js:broadcast",
+      "type": "function",
+      "name": "broadcast",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [45, 54],
+      "summary": "Writes a JSON SSE 'data:' line to every connected /api/huion/stream client and prunes dead connections.",
+      "tags": ["sse", "event-distribution"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/huionBridge.js:snapshot",
+      "type": "function",
+      "name": "snapshot",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [65, 95],
+      "summary": "Returns a complete view of bridge state including connection phases, devices, battery, packet counts and a deliberately separate syncReady flag (gattReady && channelVerified).",
+      "tags": ["status", "diagnostics"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/huionBridge.js:start",
+      "type": "function",
+      "name": "start",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [103, 158],
+      "summary": "Spawns native/huion-bridge/huion-bridge with piped stdio, wires stdout/stderr/exit/error handlers and broadcasts bridge-started.",
+      "tags": ["child-process", "lifecycle"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:server/huionBridge.js:handleEvent",
+      "type": "function",
+      "name": "handleEvent",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [160, 278],
+      "summary": "Translates each native JSON event into state updates and SSE broadcasts, including stroke-point packets forwarded to the browser canvas.",
+      "tags": ["event-handling", "bluetooth", "sse"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/huionBridge.js:sendCommand",
+      "type": "function",
+      "name": "sendCommand",
+      "filePath": "server/huionBridge.js",
+      "lineRange": [280, 290],
+      "summary": "Serializes an action command (scan/connect/disconnect/probe/write/ink-decoder/etc.) as JSON and writes it to the native process stdin.",
+      "tags": ["child-process", "command"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:server/vtuSyllabus.js",
+      "type": "file",
+      "name": "vtuSyllabus.js",
+      "filePath": "server/vtuSyllabus.js",
+      "lineRange": [1, 2114],
+      "summary": "Canonical machine-readable VTU 2022 CBCS CSE syllabus for semesters 1-8 with modules/topics, plus helpers that flatten subjects into RAG chunks.",
+      "tags": ["syllabus", "data", "vt u", "rag"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:server/vtuSyllabus.js:getAllSubjects",
+      "type": "function",
+      "name": "getAllSubjects",
+      "filePath": "server/vtuSyllabus.js",
+      "lineRange": [2065, 2081],
+      "summary": "Flattens all eight semesters into a single subject list used for prompt filters and subject lookup.",
+      "tags": ["syllabus", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/vtuSyllabus.js:generateSyllabusChunks",
+      "type": "function",
+      "name": "generateSyllabusChunks",
+      "filePath": "server/vtuSyllabus.js",
+      "lineRange": [2083, 2114],
+      "summary": "Converts every subject/module/topic into retrieval-ready chunks tagged with semester, subjectCode, subjectTitle and moduleNumber.",
+      "tags": ["rag", "chunking", "syllabus"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:server/vtuStudyGuides.js",
+      "type": "file",
+      "name": "vtuStudyGuides.js",
+      "filePath": "server/vtuStudyGuides.js",
+      "lineRange": [1, 250],
+      "summary": "Built-in hand-authored VTU exam study notes (BUILTIN_VTU_STUDY_GUIDES) injected into the RAG index so answers work even before a user uploads anything.",
+      "tags": ["study-guides", "data", "rag"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:native/huion-bridge/HuionBridge.mm",
+      "type": "file",
+      "name": "HuionBridge.mm",
+      "filePath": "native/huion-bridge/HuionBridge.mm",
+      "lineRange": [1, 483],
+      "summary": "Objective-C++ CoreBluetooth bridge reverse-engineered from the Huion Note X10 app. Handles central manager scan/connect, GATT service and characteristic discovery, CD81/CD95 handshake, notifications, battery reads, packet decoding and experimental short-frame ink decoder; emits JSON lines on stdout.",
+      "tags": ["objective-c++", "corebluetooth", "reverse-engineering", "native", "huion"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:data/custom_documents.json",
+      "type": "file",
+      "name": "custom_documents.json",
+      "filePath": "data/custom_documents.json",
+      "summary": "Persisted user-uploaded PDF/TXT/MD notes and pasted text with their chunk arrays and VTU metadata. Loaded by OfflineRagEngine at startup.",
+      "tags": ["persistence", "rag-vault", "data"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/embeddings_cache.json",
+      "type": "file",
+      "name": "embeddings_cache.json",
+      "filePath": "data/embeddings_cache.json",
+      "summary": "On-disk cache of local embedding vectors keyed by chunk id; avoids recomputing embeddings for every query.",
+      "tags": ["cache", "embeddings", "data"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data/huion-sendble-disassembly.txt",
+      "type": "file",
+      "name": "huion-sendble-disassembly.txt",
+      "filePath": "data/huion-sendble-disassembly.txt",
+      "summary": "Reference disassembly/protocol notes used while reverse-engineering the Huion Note X10 BLE services and commands.",
+      "tags": ["reverse-engineering", "reference", "huion"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data/huion-x10-manual.pdf",
+      "type": "file",
+      "name": "huion-x10-manual.pdf",
+      "filePath": "data/huion-x10-manual.pdf",
+      "summary": "Bundled Huion Note X10 product manual kept as local protocol/hardware reference.",
+      "tags": ["reference", "pdf", "huion"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:package.json",
+      "type": "file",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Project manifest (vtu-cse-offline-ai v1.0.0) with dev/build/start scripts and React, Express, Vite, Tailwind, multer, pdf-parse, marked and lucide-react dependencies.",
+      "tags": ["config", "manifest", "dependencies"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "vite.config.js",
+      "summary": "Vite config: React plugin, dev server on 127.0.0.1:5173 and proxy of /api requests to the Express server on 127.0.0.1:3456.",
+      "tags": ["config", "vite", "proxy"],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:GET /api/status",
+      "type": "endpoint",
+      "name": "GET /api/status",
+      "summary": "Returns privacy mode statement, LM Studio connection/model detection and RAG stats (indexed chunks, custom docs, cached embeddings).",
+      "tags": ["api", "status", "get"],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:GET /api/syllabus",
+      "type": "endpoint",
+      "name": "GET /api/syllabus",
+      "summary": "Returns the full VTU CSE 2022 syllabus (semesters 1-8) as JSON.",
+      "tags": ["api", "syllabus", "get"],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:GET /api/documents",
+      "type": "endpoint",
+      "name": "GET /api/documents",
+      "summary": "Lists user-indexed documents and total chunk count in the local RAG vault.",
+      "tags": ["api", "rag-vault", "get"],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:POST /api/documents/upload",
+      "type": "endpoint",
+      "name": "POST /api/documents/upload",
+      "summary": "Accepts multipart PDF/TXT/MD (max 50 MB) or rawText plus VTU metadata; extracts text, chunks and indexes locally.",
+      "tags": ["api", "upload", "post"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "endpoint:DELETE /api/documents/:id",
+      "type": "endpoint",
+      "name": "DELETE /api/documents/:id",
+      "summary": "Removes a document and its chunks from the local index and persists the change.",
+      "tags": ["api", "rag-vault", "delete"],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:POST /api/rag/search",
+      "type": "endpoint",
+      "name": "POST /api/rag/search",
+      "summary": "Debug/inspection endpoint that runs hybrid retrieval for a query with optional filters and returns scored chunks.",
+      "tags": ["api", "rag", "post"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "endpoint:POST /api/chat",
+      "type": "endpoint",
+      "name": "POST /api/chat",
+      "summary": "Main chat route: retrieves RAG chunks, builds the VTU prompt, emits SSE events (sources, reasoning, token, error, [DONE]) while streaming from the local LM Studio /chat/completions endpoint.",
+      "tags": ["api", "chat", "sse", "core-flow", "post"],
+      "complexity": "complex"
+    },
+    {
+      "id": "endpoint:GET /api/huion/stream",
+      "type": "endpoint",
+      "name": "GET /api/huion/stream",
+      "summary": "SSE stream pushing native BLE snapshots, raw packets, battery and stroke points to the browser Note Studio; includes a 25s keepalive.",
+      "tags": ["api", "sse", "bluetooth", "get"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "endpoint:GET /api/huion/diagnostics",
+      "type": "endpoint",
+      "name": "GET /api/huion/diagnostics",
+      "summary": "Returns bridge snapshot plus packet history and handshake protocol notes (CD81/CD95 command hex, ink decoder label).",
+      "tags": ["api", "diagnostics", "bluetooth", "get"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "endpoint:POST /api/huion/:action",
+      "type": "endpoint",
+      "name": "POST /api/huion/{start,stop,scan,connect,disconnect,probe,read-status,ink-decoder,write}",
+      "summary": "Family of local command routes forwarded to the native bridge over stdin (start/stop lifecycle, scan/connect, probes, experimental decoder, raw hex write).",
+      "tags": ["api", "bluetooth", "post"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:zero-telemetry",
+      "type": "concept",
+      "name": "100% Offline / Zero Telemetry",
+      "summary": "Strict loopback architecture: browser 127.0.0.1:5173, Express 127.0.0.1:3456, LM Studio localhost:1234, no external API calls or analytics anywhere in the codebase.",
+      "tags": ["privacy", "architecture", "loopback"],
+      "complexity": "simple"
+    },
+    {
+      "id": "concept:hybrid-retrieval",
+      "type": "concept",
+      "name": "Hybrid BM25 + local embedding reranking",
+      "summary": "Lexical BM25 with VTU metadata boosting, optionally reranked by cosine similarity using embeddings from a locally loaded model, with an on-disk cache.",
+      "tags": ["rag", "search", "privacy"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:exam-modes",
+      "type": "concept",
+      "name": "4 VTU exam answer modes",
+      "summary": "10-Mark SEE Answer, 2M/5M Viva & Short, Lab Code & Algorithm, and Step-by-Step Numerical — each selects a different prompt template in buildVtuSystemPrompt.",
+      "tags": ["prompt-engineering", "exams", "features"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:sse-streaming",
+      "type": "concept",
+      "name": "Server-Sent Events streaming",
+      "summary": "Two independent SSE channels: /api/chat for token-by-token LLM answers with citations, and /api/huion/stream for live Bluetooth ink and device state.",
+      "tags": ["sse", "streaming", "architecture"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "concept:pressure-sensitive-ink",
+      "type": "concept",
+      "name": "Pressure-sensitive live ink",
+      "summary": "Huion X10 pen pressure (0-8192) is calibrated, gain-adjusted by penSpeed, and rendered as variable-width strokes in the canvas; completed strokes are immutable history.",
+      "tags": ["canvas", "bluetooth", "features"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    { "source": "function:src/main.jsx:createRoot", "target": "function:src/App.jsx:App", "type": "calls", "direction": "forward", "description": "Mounts the root component", "weight": 0.9 },
+    { "source": "function:src/App.jsx:App", "target": "file:src/NoteStudio.jsx", "type": "imports", "direction": "forward", "description": "Imports NoteStudio for the Notes tab", "weight": 0.9 },
+    { "source": "function:src/App.jsx:App", "target": "function:src/NoteStudio.jsx:NoteStudio", "type": "calls", "direction": "forward", "description": "Renders NoteStudio with onAskAi callback", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:sendNotesToAi", "target": "function:src/App.jsx:sendQuestion", "type": "calls", "direction": "forward", "description": "onAskAi prop forwards note transcript into chat", "weight": 0.95 },
+    { "source": "function:src/NoteStudio.jsx:NoteStudio", "target": "file:src/noteCanvas.js", "type": "imports", "direction": "forward", "description": "Imports pure stroke/canvas helpers", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:readStoredNoteStrokes", "target": "service:browser-localstorage", "type": "reads_from", "direction": "forward", "description": "Restores vtu_note_studio_strokes_v2", "weight": 0.8 },
+    { "source": "function:src/NoteStudio.jsx:NoteStudio", "target": "service:browser-localstorage", "type": "writes_to", "direction": "forward", "description": "Persists stroke history on every change", "weight": 0.8 },
+    { "source": "function:src/App.jsx:App", "target": "service:browser-localstorage", "type": "writes_to", "direction": "forward", "description": "Persists sessions and LM Studio URL", "weight": 0.8 },
+    { "source": "function:src/App.jsx:fetchSyllabus", "target": "endpoint:GET /api/syllabus", "type": "calls", "direction": "forward", "description": "Fetches syllabus JSON", "weight": 0.9 },
+    { "source": "function:src/App.jsx:fetchStatus", "target": "endpoint:GET /api/status", "type": "calls", "direction": "forward", "description": "Detects local model status", "weight": 0.9 },
+    { "source": "function:src/App.jsx:fetchDocuments", "target": "endpoint:GET /api/documents", "type": "calls", "direction": "forward", "description": "Loads indexed documents", "weight": 0.9 },
+    { "source": "function:src/App.jsx:sendQuestion", "target": "endpoint:POST /api/chat", "type": "calls", "direction": "forward", "description": "Posts messages and filters, consumes SSE", "weight": 1.0 },
+    { "source": "function:src/App.jsx:handleFileUpload", "target": "endpoint:POST /api/documents/upload", "type": "calls", "direction": "forward", "description": "Uploads PDF/TXT/MD via multipart form", "weight": 0.9 },
+    { "source": "function:src/App.jsx:handlePasteNoteSubmit", "target": "endpoint:POST /api/documents/upload", "type": "calls", "direction": "forward", "description": "Uploads pasted raw text", "weight": 0.9 },
+    { "source": "function:src/App.jsx:handleDeleteDoc", "target": "endpoint:DELETE /api/documents/:id", "type": "calls", "direction": "forward", "description": "Removes document from vault", "weight": 0.8 },
+    { "source": "endpoint:GET /api/status", "target": "function:server/index.js:checkLmStudioStatus", "type": "calls", "direction": "forward", "description": "Probes /models on the local inference server", "weight": 0.9 },
+    { "source": "endpoint:GET /api/syllabus", "target": "file:server/vtuSyllabus.js", "type": "reads_from", "direction": "forward", "description": "Returns VTU_CSE_2022_SYLLABUS", "weight": 0.9 },
+    { "source": "endpoint:GET /api/documents", "target": "class:server/ragEngine.js:OfflineRagEngine", "type": "calls", "direction": "forward", "description": "getCustomDocuments()", "weight": 0.9 },
+    { "source": "endpoint:POST /api/documents/upload", "target": "function:server/index.js:extractPdfText", "type": "calls", "direction": "forward", "description": "Extracts text from PDF buffers", "weight": 0.9 },
+    { "source": "endpoint:POST /api/documents/upload", "target": "function:server/ragEngine.js:addCustomDocument", "type": "calls", "direction": "forward", "description": "Chunks and indexes the document", "weight": 1.0 },
+    { "source": "endpoint:DELETE /api/documents/:id", "target": "function:server/ragEngine.js:deleteCustomDocument", "type": "calls", "direction": "forward", "description": "Deletes doc and rebuilds index", "weight": 0.9 },
+    { "source": "endpoint:POST /api/rag/search", "target": "function:server/ragEngine.js:retrieveRelevantChunks", "type": "calls", "direction": "forward", "description": "Exposes retrieval for inspection", "weight": 0.9 },
+    { "source": "endpoint:POST /api/chat", "target": "function:server/ragEngine.js:retrieveRelevantChunks", "type": "calls", "direction": "forward", "description": "Retrieves top-5 cited chunks", "weight": 1.0 },
+    { "source": "endpoint:POST /api/chat", "target": "function:server/index.js:buildVtuSystemPrompt", "type": "calls", "direction": "forward", "description": "Builds exam-mode + syllabus + RAG prompt", "weight": 1.0 },
+    { "source": "endpoint:POST /api/chat", "target": "service:lm-studio", "type": "calls", "direction": "forward", "description": "POST /chat/completions with stream: true", "weight": 1.0 },
+    { "source": "function:server/index.js:checkLmStudioStatus", "target": "service:lm-studio", "type": "calls", "direction": "forward", "description": "GET /models", "weight": 0.9 },
+    { "source": "function:server/ragEngine.js:getEmbeddingVector", "target": "service:lm-studio", "type": "calls", "direction": "forward", "description": "POST /embeddings when a local embedding model is loaded", "weight": 0.9 },
+    { "source": "function:server/index.js:buildVtuSystemPrompt", "target": "function:server/vtuSyllabus.js:getAllSubjects", "type": "calls", "direction": "forward", "description": "Resolves active subject code", "weight": 0.8 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "function:server/vtuSyllabus.js:generateSyllabusChunks", "type": "calls", "direction": "forward", "description": "Includes syllabus in the index", "weight": 0.9 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "file:server/vtuStudyGuides.js", "type": "reads_from", "direction": "forward", "description": "Includes built-in exam study notes", "weight": 0.9 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "file:data/custom_documents.json", "type": "reads_from", "direction": "forward", "description": "Loads persisted user documents", "weight": 0.9 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "file:data/custom_documents.json", "type": "writes_to", "direction": "forward", "description": "Saves uploaded documents", "weight": 0.9 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "file:data/embeddings_cache.json", "type": "writes_to", "direction": "forward", "description": "Caches embedding vectors", "weight": 0.8 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "file:data/embeddings_cache.json", "type": "reads_from", "direction": "forward", "description": "Loads cached embedding vectors", "weight": 0.8 },
+    { "source": "function:server/ragEngine.js:retrieveRelevantChunks", "target": "function:server/ragEngine.js:cosineSimilarity", "type": "calls", "direction": "forward", "description": "Reranks candidates by embedding similarity", "weight": 0.9 },
+    { "source": "function:server/ragEngine.js:rebuildIndex", "target": "function:server/ragEngine.js:tokenize", "type": "calls", "direction": "forward", "description": "Tokenizes chunks for BM25", "weight": 0.9 },
+    { "source": "function:server/ragEngine.js:addCustomDocument", "target": "function:server/ragEngine.js:chunkDocumentText", "type": "calls", "direction": "forward", "description": "Splits uploaded text before indexing", "weight": 0.9 },
+    { "source": "function:server/ragEngine.js:addCustomDocument", "target": "function:server/ragEngine.js:rebuildIndex", "type": "calls", "direction": "forward", "description": "Refreshes BM25 statistics", "weight": 0.9 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "function:server/ragEngine.js:rebuildIndex", "type": "calls", "direction": "forward", "description": "Initializes index at startup", "weight": 0.9 },
+    { "source": "class:server/ragEngine.js:OfflineRagEngine", "target": "concept:hybrid-retrieval", "type": "implements", "direction": "forward", "description": "Implements hybrid BM25 + embedding search", "weight": 0.9 },
+    { "source": "endpoint:POST /api/chat", "target": "concept:exam-modes", "type": "uses_token", "direction": "forward", "description": "examMode selects prompt template", "weight": 0.8 },
+    { "source": "endpoint:POST /api/chat", "target": "concept:sse-streaming", "type": "implements", "direction": "forward", "description": "Streams sources/reasoning/tokens", "weight": 0.9 },
+    { "source": "endpoint:GET /api/huion/stream", "target": "concept:sse-streaming", "type": "implements", "direction": "forward", "description": "Streams BLE ink and state", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:huionAction", "target": "endpoint:POST /api/huion/:action", "type": "calls", "direction": "forward", "description": "Sends bridge commands", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:NoteStudio", "target": "endpoint:GET /api/huion/stream", "type": "subscribes", "direction": "forward", "description": "EventSource listener for live ink", "weight": 1.0 },
+    { "source": "endpoint:GET /api/huion/stream", "target": "function:server/huionBridge.js:broadcast", "type": "calls", "direction": "forward", "description": "Registers client and receives broadcasts", "weight": 0.9 },
+    { "source": "endpoint:GET /api/huion/diagnostics", "target": "function:server/huionBridge.js:snapshot", "type": "calls", "direction": "forward", "description": "Adds packet history and protocol notes", "weight": 0.8 },
+    { "source": "endpoint:POST /api/huion/:action", "target": "function:server/huionBridge.js:sendCommand", "type": "calls", "direction": "forward", "description": "Forwards JSON commands to native process", "weight": 0.9 },
+    { "source": "class:server/huionBridge.js:HuionBridgeManager", "target": "function:server/huionBridge.js:start", "type": "contains", "direction": "forward", "description": "Lifecycle method", "weight": 0.8 },
+    { "source": "class:server/huionBridge.js:HuionBridgeManager", "target": "function:server/huionBridge.js:handleEvent", "type": "contains", "direction": "forward", "description": "Event translation method", "weight": 0.8 },
+    { "source": "class:server/huionBridge.js:HuionBridgeManager", "target": "function:server/huionBridge.js:snapshot", "type": "contains", "direction": "forward", "description": "State reporting method", "weight": 0.8 },
+    { "source": "function:server/huionBridge.js:start", "target": "service:huion-native-bridge", "type": "triggers", "direction": "forward", "description": "Spawns the compiled CoreBluetooth helper", "weight": 1.0 },
+    { "source": "service:huion-native-bridge", "target": "file:native/huion-bridge/HuionBridge.mm", "type": "contains", "direction": "forward", "description": "Compiled from the Objective-C++ source", "weight": 0.9 },
+    { "source": "service:huion-native-bridge", "target": "service:huion-x10", "type": "depends_on", "direction": "forward", "description": "Scans, connects and reads BLE characteristics", "weight": 1.0 },
+    { "source": "file:data/huion-sendble-disassembly.txt", "target": "file:native/huion-bridge/HuionBridge.mm", "type": "documents", "direction": "forward", "description": "Protocol reference used during implementation", "weight": 0.7 },
+    { "source": "file:data/huion-x10-manual.pdf", "target": "file:native/huion-bridge/HuionBridge.mm", "type": "documents", "direction": "forward", "description": "Hardware reference", "weight": 0.7 },
+    { "source": "function:server/huionBridge.js:handleEvent", "target": "function:server/huionBridge.js:broadcast", "type": "calls", "direction": "forward", "description": "Publishes translated events to SSE clients", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:handleHuionStrokePoint", "target": "function:src/noteCanvas.js:drawStroke", "type": "calls", "direction": "forward", "description": "Renders live pressure-sensitive segments", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:handleHuionStrokePoint", "target": "concept:pressure-sensitive-ink", "type": "implements", "direction": "forward", "description": "Decodes and calibrates pen pressure", "weight": 0.9 },
+    { "source": "function:src/NoteStudio.jsx:buildNoteTranscript", "target": "endpoint:POST /api/chat", "type": "related", "direction": "bidirectional", "description": "Serialized notes become chat/RAG context", "weight": 0.7 },
+    { "source": "service:browser-ui", "target": "service:express-server", "type": "depends_on", "direction": "forward", "description": "All /api calls proxied or served by Express", "weight": 1.0 },
+    { "source": "service:express-server", "target": "service:lm-studio", "type": "depends_on", "direction": "forward", "description": "Local inference and embeddings only", "weight": 1.0 },
+    { "source": "service:express-server", "target": "service:huion-native-bridge", "type": "depends_on", "direction": "forward", "description": "Optional hardware integration", "weight": 0.9 },
+    { "source": "file:server/index.js", "target": "class:server/ragEngine.js:OfflineRagEngine", "type": "imports", "direction": "forward", "description": "Instantiates the shared RAG engine", "weight": 1.0 },
+    { "source": "file:server/index.js", "target": "class:server/huionBridge.js:HuionBridgeManager", "type": "imports", "direction": "forward", "description": "Instantiates the bridge manager", "weight": 1.0 },
+    { "source": "file:server/ragEngine.js", "target": "file:server/vtuSyllabus.js", "type": "imports", "direction": "forward", "description": "Imports generateSyllabusChunks", "weight": 0.9 },
+    { "source": "file:server/ragEngine.js", "target": "file:server/vtuStudyGuides.js", "type": "imports", "direction": "forward", "description": "Imports built-in study guides", "weight": 0.9 },
+    { "source": "file:vite.config.js", "target": "service:express-server", "type": "configures", "direction": "forward", "description": "Proxies /api to port 3456", "weight": 0.9 },
+    { "source": "file:package.json", "target": "service:express-server", "type": "configures", "direction": "forward", "description": "dev/build/start scripts and dependencies", "weight": 0.7 },
+    { "source": "service:browser-ui", "target": "concept:zero-telemetry", "type": "implements", "direction": "forward", "description": "Loopback-only frontend", "weight": 0.8 },
+    { "source": "service:express-server", "target": "concept:zero-telemetry", "type": "implements", "direction": "forward", "description": "Bound to 127.0.0.1, no analytics", "weight": 0.9 },
+    { "source": "file:src/App.jsx", "target": "concept:exam-modes", "type": "implements", "direction": "forward", "description": "EXAM_MODES UI selector", "weight": 0.8 }
+  ],
+  "layers": [
+    {
+      "id": "layer-ui",
+      "name": "UI / Presentation",
+      "description": "React components, canvas rendering and browser-side persistence.",
+      "nodeIds": [
+        "service:browser-ui",
+        "service:browser-localstorage",
+        "file:src/main.jsx",
+        "function:src/main.jsx:createRoot",
+        "file:src/App.jsx",
+        "function:src/App.jsx:App",
+        "function:src/App.jsx:fetchSyllabus",
+        "function:src/App.jsx:fetchStatus",
+        "function:src/App.jsx:fetchDocuments",
+        "function:src/App.jsx:sendQuestion",
+        "function:src/App.jsx:handleFileUpload",
+        "function:src/App.jsx:handlePasteNoteSubmit",
+        "function:src/App.jsx:createNewSession",
+        "file:src/NoteStudio.jsx",
+        "function:src/NoteStudio.jsx:NoteStudio",
+        "function:src/NoteStudio.jsx:readStoredNoteStrokes",
+        "function:src/NoteStudio.jsx:handleHuionStrokePoint",
+        "function:src/NoteStudio.jsx:renderAll",
+        "function:src/NoteStudio.jsx:buildNoteTranscript",
+        "function:src/NoteStudio.jsx:sendNotesToAi",
+        "function:src/NoteStudio.jsx:huionAction",
+        "file:src/noteCanvas.js",
+        "function:src/noteCanvas.js:commitStroke",
+        "function:src/noteCanvas.js:parseStoredStrokes",
+        "function:src/noteCanvas.js:drawStroke",
+        "file:src/index.css"
+      ]
+    },
+    {
+      "id": "layer-api",
+      "name": "API / Server",
+      "description": "Express routes, prompt composition and LM Studio orchestration.",
+      "nodeIds": [
+        "service:express-server",
+        "file:server/index.js",
+        "function:server/index.js:extractPdfText",
+        "function:server/index.js:checkLmStudioStatus",
+        "function:server/index.js:buildVtuSystemPrompt",
+        "endpoint:GET /api/status",
+        "endpoint:GET /api/syllabus",
+        "endpoint:GET /api/documents",
+        "endpoint:POST /api/documents/upload",
+        "endpoint:DELETE /api/documents/:id",
+        "endpoint:POST /api/rag/search",
+        "endpoint:POST /api/chat",
+        "endpoint:GET /api/huion/stream",
+        "endpoint:GET /api/huion/diagnostics",
+        "endpoint:POST /api/huion/:action",
+        "concept:sse-streaming",
+        "concept:exam-modes"
+      ]
+    },
+    {
+      "id": "layer-rag",
+      "name": "Intelligence / RAG",
+      "description": "Syllabus data, built-in guides, BM25 indexing, embedding reranking and persistence.",
+      "nodeIds": [
+        "file:server/ragEngine.js",
+        "function:server/ragEngine.js:tokenize",
+        "function:server/ragEngine.js:cosineSimilarity",
+        "class:server/ragEngine.js:OfflineRagEngine",
+        "function:server/ragEngine.js:rebuildIndex",
+        "function:server/ragEngine.js:chunkDocumentText",
+        "function:server/ragEngine.js:addCustomDocument",
+        "function:server/ragEngine.js:getEmbeddingVector",
+        "function:server/ragEngine.js:retrieveRelevantChunks",
+        "file:server/vtuSyllabus.js",
+        "function:server/vtuSyllabus.js:getAllSubjects",
+        "function:server/vtuSyllabus.js:generateSyllabusChunks",
+        "file:server/vtuStudyGuides.js",
+        "concept:hybrid-retrieval"
+      ]
+    },
+    {
+      "id": "layer-native",
+      "name": "Native / Hardware",
+      "description": "CoreBluetooth bridge process and the Huion Note X10 peripheral.",
+      "nodeIds": [
+        "service:huion-native-bridge",
+        "service:huion-x10",
+        "file:server/huionBridge.js",
+        "class:server/huionBridge.js:HuionBridgeManager",
+        "function:server/huionBridge.js:broadcast",
+        "function:server/huionBridge.js:snapshot",
+        "function:server/huionBridge.js:start",
+        "function:server/huionBridge.js:handleEvent",
+        "function:server/huionBridge.js:sendCommand",
+        "file:native/huion-bridge/HuionBridge.mm",
+        "concept:pressure-sensitive-ink"
+      ]
+    },
+    {
+      "id": "layer-data",
+      "name": "Data / Persistence",
+      "description": "Local JSON stores and hardware protocol references.",
+      "nodeIds": [
+        "file:data/custom_documents.json",
+        "file:data/embeddings_cache.json",
+        "file:data/huion-sendble-disassembly.txt",
+        "file:data/huion-x10-manual.pdf"
+      ]
+    },
+    {
+      "id": "layer-external",
+      "name": "Local External Runtime",
+      "description": "The user's own local OpenAI-compatible inference server — still on-machine.",
+      "nodeIds": ["service:lm-studio", "concept:zero-telemetry"]
+    },
+    {
+      "id": "layer-config",
+      "name": "Build & Config",
+      "description": "Manifest and build tooling.",
+      "nodeIds": ["file:package.json", "file:vite.config.js"]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Entry point and shell",
+      "description": "Start at main.jsx, which mounts App.jsx. App owns all UI state, four tabs and the local session store.",
+      "nodeIds": ["function:src/main.jsx:createRoot", "function:src/App.jsx:App", "service:browser-ui"]
+    },
+    {
+      "order": 2,
+      "title": "The local API surface",
+      "description": "Inspect server/index.js: it binds to 127.0.0.1:3456, exposes REST + two SSE channels and composes the VTU exam prompt.",
+      "nodeIds": ["file:server/index.js", "function:server/index.js:buildVtuSystemPrompt", "endpoint:POST /api/chat"]
+    },
+    {
+      "order": 3,
+      "title": "Chat: question to streamed answer",
+      "description": "Follow sendQuestion -> POST /api/chat -> RAG retrieval -> prompt -> LM Studio stream -> SSE token updates back into session state.",
+      "nodeIds": ["function:src/App.jsx:sendQuestion", "endpoint:POST /api/chat", "function:server/ragEngine.js:retrieveRelevantChunks", "service:lm-studio", "concept:sse-streaming"]
+    },
+    {
+      "order": 4,
+      "title": "The offline RAG vault",
+      "description": "See how syllabus chunks, built-in guides and uploaded PDFs are tokenized into a BM25 index, optionally reranked with local embeddings and cached on disk.",
+      "nodeIds": ["class:server/ragEngine.js:OfflineRagEngine", "function:server/ragEngine.js:rebuildIndex", "file:server/vtuSyllabus.js", "file:data/custom_documents.json", "concept:hybrid-retrieval"]
+    },
+    {
+      "order": 5,
+      "title": "Note Studio and stroke history",
+      "description": "Understand the canvas: strokes are immutable history in NoteStudio.jsx with pure helpers in noteCanvas.js, persisted to localStorage.",
+      "nodeIds": ["function:src/NoteStudio.jsx:NoteStudio", "file:src/noteCanvas.js", "service:browser-localstorage"]
+    },
+    {
+      "order": 6,
+      "title": "Huion Note X10 live ink",
+      "description": "Trace from the physical BLE notebook through the Objective-C++ CoreBluetooth helper, HuionBridgeManager events, the /api/huion/stream SSE channel and finally handleHuionStrokePoint on the canvas.",
+      "nodeIds": ["service:huion-x10", "file:native/huion-bridge/HuionBridge.mm", "service:huion-native-bridge", "class:server/huionBridge.js:HuionBridgeManager", "endpoint:GET /api/huion/stream", "function:src/NoteStudio.jsx:handleHuionStrokePoint"]
+    },
+    {
+      "order": 7,
+      "title": "Closing the loop: Ask AI",
+      "description": "buildNoteTranscript serializes handwriting, sendNotesToAi calls App's onAskAi -> sendQuestion, so handwritten notes become chat context and are indexed into the offline RAG vault.",
+      "nodeIds": ["function:src/NoteStudio.jsx:buildNoteTranscript", "function:src/NoteStudio.jsx:sendNotesToAi", "function:src/App.jsx:sendQuestion", "endpoint:POST /api/documents/upload"]
+    }
+  ]
+}

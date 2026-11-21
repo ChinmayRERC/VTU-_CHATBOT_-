@@ -1,0 +1,134 @@
+{
+  ".ua/knowledge-graph.json": {
+    "mtime": 1795267902.0863438,
+    "seen": 1795267987.946495,
+    "ast_hash": "8507f90099ee25bebecc26210efd0c2d",
+    "semantic_hash": ""
+  },
+  "data/custom_documents.json": {
+    "mtime": 1795236242.8962553,
+    "seen": 1795267987.9464982,
+    "ast_hash": "5cc5b169f298fc37273c36dc728b2586",
+    "semantic_hash": ""
+  },
+  "data/embeddings_cache.json": {
+    "mtime": 1795235729.7151382,
+    "seen": 1795267987.9465,
+    "ast_hash": "86c3dd420c74428b5813cd618fefb01e",
+    "semantic_hash": ""
+  },
+  "native/huion-bridge/HuionBridge.mm": {
+    "mtime": 1795232393.4198067,
+    "seen": 1795267987.9465,
+    "ast_hash": "f005f9e2094904f286474315dbe0e601",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795185091.9221091,
+    "seen": 1795267987.946501,
+    "ast_hash": "35d715b749be44fbf8f340c770b63248",
+    "semantic_hash": ""
+  },
+  "postcss.config.js": {
+    "mtime": 1795184126.9675493,
+    "seen": 1795267987.946501,
+    "ast_hash": "c735540bb63936a123bc867d950c9f69",
+    "semantic_hash": ""
+  },
+  "server/huionBridge.js": {
+    "mtime": 1795231961.0336173,
+    "seen": 1795267987.946502,
+    "ast_hash": "2843f6d122a76dcc596a6d1ec0f4ed41",
+    "semantic_hash": ""
+  },
+  "server/index.js": {
+    "mtime": 1795237806.2288303,
+    "seen": 1795267987.946502,
+    "ast_hash": "2e491fe0d8a210ccf4616bb89a153163",
+    "semantic_hash": ""
+  },
+  "server/ragEngine.js": {
+    "mtime": 1795184574.1820376,
+    "seen": 1795267987.946503,
+    "ast_hash": "648295421f4fa779ee4307cf501171e3",
+    "semantic_hash": ""
+  },
+  "server/vtuStudyGuides.js": {
+    "mtime": 1795184495.2279093,
+    "seen": 1795267987.946503,
+    "ast_hash": "9a412d07538f6eb3df89e8b1bf58ee30",
+    "semantic_hash": ""
+  },
+  "server/vtuSyllabus.js": {
+    "mtime": 1795184423.5535853,
+    "seen": 1795267987.946503,
+    "ast_hash": "1e3b537deb8d2577218c9e537ff3292f",
+    "semantic_hash": ""
+  },
+  "src/App.jsx": {
+    "mtime": 1795193246.3015182,
+    "seen": 1795267987.9465039,
+    "ast_hash": "3e7e02ed69e21f5d9c17752b94b7c40f",
+    "semantic_hash": ""
+  },
+  "src/NoteStudio.jsx": {
+    "mtime": 1795233373.7235827,
+    "seen": 1795267987.9465039,
+    "ast_hash": "9e62ac93be8b5e4020b2930cf4780cf7",
+    "semantic_hash": ""
+  },
+  "src/main.jsx": {
+    "mtime": 1795184662.4505403,
+    "seen": 1795267987.946505,
+    "ast_hash": "253d4db42a0b217629b29497cec5becb",
+    "semantic_hash": ""
+  },
+  "src/noteCanvas.js": {
+    "mtime": 1795233217.8107498,
+    "seen": 1795267987.946505,
+    "ast_hash": "e3c8c1a99ad240728ae9850c3aed6602",
+    "semantic_hash": ""
+  },
+  "tailwind.config.js": {
+    "mtime": 1795184126.967543,
+    "seen": 1795267987.946506,
+    "ast_hash": "e2dd6d8a1f4df5676494471f90fbb6f6",
+    "semantic_hash": ""
+  },
+  "vite.config.js": {
+    "mtime": 1795184126.9674737,
+    "seen": 1795267987.946506,
+    "ast_hash": "903dd0167762b3eb36f745de83712e0b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795193270.9820042,
+    "seen": 1795267987.946506,
+    "ast_hash": "0ab0b924953023af8ed35f225a0e1e7b",
+    "semantic_hash": ""
+  },
+  "data/huion-sendble-disassembly.txt": {
+    "mtime": 1795231807.312242,
+    "seen": 1795267987.946507,
+    "ast_hash": "9406575f529917b3aa91c6c6db4bb6cb",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1795184126.9674997,
+    "seen": 1795267987.946507,
+    "ast_hash": "672f1bca877004a9af70e6825a56288f",
+    "semantic_hash": ""
+  },
+  "data/huion-x10-manual.pdf": {
+    "mtime": 1795231826.832694,
+    "seen": 1795267987.946508,
+    "ast_hash": "e938d0ca86a463da6f13739c14b84da5",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1795188583.8444772,
+    "seen": 1795267987.946508,
+    "ast_hash": "8412b8413aeac8899b73dd95612d757f",
+    "semantic_hash": ""
+  }
+}

@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output (regenerate with `npm run build`)
+dist/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Understand-Anything scratch files (keep knowledge-graph.json)
+.ua/intermediate/
+.ua/diff-overlay.json
+
+# Graphify local cache/state (keep graph.json, graph.html, GRAPH_REPORT.md, manifest.json)
+graphify-out/cache/
+graphify-out/.graphify_*

@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "doc_1795236242894_be3uf",
+    "filename": "BCS503-module-1-textbook (2).pdf",
+    "semester": 5,
+    "subjectCode": "BCS503",
+    "subjectTitle": "Theory of Computation (TOC)",
+    "uploadedAt": "2026-11-21T04:44:02.895Z",
+    "charCount": 93882,
+    "chunkCount": 150,
+    "chunks": [
+      {
+        "id": "doc_1795236242894_be3uf_chunk_1",
+        "chunkIndex": 1,
+        "moduleNumber": null,
+        "moduleTitle": "Section 1",
+        "text": "MODULE 1 \n1.1 Why Study Automata Theory? \nThere are scveral reasons why the study of automata and complexity is an \nimportant part of the core of Computer Science. This section serves to introduce \nthe reader to the principal motivation and also outlines the major topics covered \nin this book. \n1.1.1 Introduction to Finite Automata \nFinite automata are a useful model for many important kinds of hardware and \nsoftware. We shall see, starting in Chapter 2, examples of how the concepts are \nused. For the moment, let us just list some of the most important kinds: \n1.  Software for designing and checking the behavior of digital circuits. \n2.  The “lexical analyzer” of a typical compiler, that is,  the compiler com- \nponent that breaks the input text into logical units, such as identifiers, \nkeywords, and punctuation. \n3.  Software for scanning large bodies of text, such as collections of Web"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_2",
+        "chunkIndex": 2,
+        "moduleNumber": null,
+        "moduleTitle": "Section 2",
+        "text": "ponent that breaks the input text into logical units, such as identifiers, \nkeywords, and punctuation. \n3.  Software for scanning large bodies of text, such as collections of Web \npages, to find occurrences of words, phrases, or other patterns. \n4.  Software for verifying systems of all types that have a finite number of \ndistinct states, such as communications protocols or protocols for secure \nexchange of information. \n‘While we shall soon meet a precise definition of automata of various types, \nlet us begin our informal introduction with a sketch of what a finite automaton \nis and does. There are many systems or components, such as those enumerated \nabove, that may be viewed as being at all  times in one of a finite number \nof “states.” The purpose of a state is to remember the relevant portion of the \nsystem’s history. Since there are only a finite number of states, the entire histo"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_3",
+        "chunkIndex": 3,
+        "moduleNumber": null,
+        "moduleTitle": "Section 3",
+        "text": "a finite number \nof “states.” The purpose of a state is to remember the relevant portion of the \nsystem’s history. Since there are only a finite number of states, the entire history \ngenerally cannot be remembered, so the system must be designed carefully, to"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_4",
+        "chunkIndex": 4,
+        "moduleNumber": null,
+        "moduleTitle": "Section 4",
+        "text": "1.1. WHY STUDY AUTOMATA THEORY? 3 \nremember what is important and forget what is not. The advantage of having \nonly a finite number of states is that we can implement the system with a fixed \nset of resources. For example, we could implement it in hardware as a circuit, or \nas a simple form of program that can make decisions looking only at a limited \namount of data or using the position in the code itself to make the decision. \nExample 1.1: Perhaps the simplest nontrivial finite automaton is an on/off \nswitch. The device remembers whether it is in the “on” state or the “off” state, \nand it allows the user to press a button whose effect is different, depending on \nthe state of the switch. That is, if the switch is in the off state, then pressing \nthe button changes it to the on state, and if the switch is in the on state, then \npressing the same button turns it to the off state. \nPush \n)"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_5",
+        "chunkIndex": 5,
+        "moduleNumber": null,
+        "moduleTitle": "Section 5",
+        "text": "is in the off state, then pressing \nthe button changes it to the on state, and if the switch is in the on state, then \npressing the same button turns it to the off state. \nPush \n) (@ \nPush \nFigure 1.1:  A finite automaton modeling an on/off switch \nThe finite-automaton model for the switch is shown in Fig. 1.1. As for all \nfinite automata, the states are represented by circles; in this example, we have \nnamed the states on and off.  Arcs between states are labeled by “inputs,” which \nrepresent external influences on the system. Here, both arcs are labeled by the \ninput Push, which represents a user pushing the button. The intent of the two \narcs is that whichever state the system is in, when the Push input is received \nit goes to the other state. \nOne of the states is designated the “start state,” the state in which the \nsystem is placed initially. In our example, the start state is off"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_6",
+        "chunkIndex": 6,
+        "moduleNumber": null,
+        "moduleTitle": "Section 6",
+        "text": "received \nit goes to the other state. \nOne of the states is designated the “start state,” the state in which the \nsystem is placed initially. In our example, the start state is off, and we conven- \ntionally indicate the start state by the word Start and an arrow leading to that \nstate. \nIt is often necessary to indicate one or more states as “final” or “accepting” \nstates. Entering one of these states after a sequence of inputs indicates that \nthe input sequence is good in some way. For instance, we could have regarded \nthe state on in Fig. 1.1 as accepting, because in that state, the device being \ncontrolled by the switch will operate. It is conventional to designate accepting \nstates by a double circle, although we have not made any such designation in \nFig. 11.  O \nExample 1.2: Sometimes, what is remembered by a state can be much more \ncomplex than an on/off choice. Figure 1.2 shows a"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_7",
+        "chunkIndex": 7,
+        "moduleNumber": null,
+        "moduleTitle": "Section 7",
+        "text": "ugh we have not made any such designation in \nFig. 11.  O \nExample 1.2: Sometimes, what is remembered by a state can be much more \ncomplex than an on/off choice. Figure 1.2 shows another finite automaton that \ncould be part of a lexical analyzer. The job of this automaton is to recognize"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_8",
+        "chunkIndex": 8,
+        "moduleNumber": null,
+        "moduleTitle": "Section 8",
+        "text": "4 CHAPTER 1.  AUTOMATA: THE METHODS AND THE MADNESS \nthe keyword then. It thus needs five states, each of which represents a different \nposition in the word then that has been reached so far.  These positions corre- \nspond to the prefixes of the word, ranging from the empty string (i.e., nothing \nof the word has been seen so far) to the complete word. \nFigure 1.2: A finite automaton modeling recognition of then \nIn Fig. 1.2, the five states are named by the prefix of then scen so far. Inputs \ncorrespond to letters. We may imagine that the lexical analyzer examines one \ncharacter of the program that it is compiling at a time, and the next character \nto be examined is the input to the automaton. The start state corresponds to \nthe empty string, and each state has a transition on the next letter of then to \nthe state that corresponds to the next-larger prefix. The state named then is \nenter"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_9",
+        "chunkIndex": 9,
+        "moduleNumber": null,
+        "moduleTitle": "Section 9",
+        "text": "orresponds to \nthe empty string, and each state has a transition on the next letter of then to \nthe state that corresponds to the next-larger prefix. The state named then is \nentered when the input has spelled the word then. Since it  is  the job of this \nautomaton to recognize when then has been seen, we could consider that state \nthe lone accepting state. O \n1.1.2 Structural Representations \nThere arc two important notations that arc not automaton-like, but play an \nimportant role in the study of automata and their applications. \n1.  Grammars are useful models when designing software that processes data \nwith a recursive structure. The best-known example is  a “parser,” the \ncomponent of a compiler that deals with the recursively nested features \nof the typical programming language, such as expressions — arithmetic, \nconditional, and so on. For instance, a grammatical rule like E = E+"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_10",
+        "chunkIndex": 10,
+        "moduleNumber": null,
+        "moduleTitle": "Section 10",
+        "text": "with the recursively nested features \nof the typical programming language, such as expressions — arithmetic, \nconditional, and so on. For instance, a grammatical rule like E = E+ E \nstates that an expression can be formed by taking any two expressions \nand connecting them by a plus sign; this rule is typical of how expressions \nof real programming languages are formed. We introduce context-free \ngrammars, as they are usually called, in Chapter 5. \n2.  Regular Ezpressions also denote the structure of data, especially text \nstrings. As we shall see in Chapter 3, the patterns of strings they describe \nare exactly the same as what can be described by finite automata. The \nstyle of these expressions differs significantly from that of grammars, and \nwe shall content ourselves with a simple example here. The UNIX-style \nregular expression ’ [A-Z] [a-z]*[ ] [A-Z] [A-Z] \"  represents capitalized"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_11",
+        "chunkIndex": 11,
+        "moduleNumber": null,
+        "moduleTitle": "Section 11",
+        "text": "cantly from that of grammars, and \nwe shall content ourselves with a simple example here. The UNIX-style \nregular expression ’ [A-Z] [a-z]*[ ] [A-Z] [A-Z] \"  represents capitalized \nwords followed by a space and two capital letters. This expression rep- \nresents patterns in text that could be a city and state, e.g., Ithaca NY. \nIt misses multiword city names, such as Palo Alto CA, which could be \ncaptured by the more complex expression"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_12",
+        "chunkIndex": 12,
+        "moduleNumber": null,
+        "moduleTitle": "Section 12",
+        "text": "1.2. INTRODUCTION TO FORMAL PROOF 5 \n*([A-z1 [a-z3*[ D)= 1(a-Z)[A-2]° \nWhen interpreting such expressions, we only need to know that [A-Z] \nrepresents a range of characters from capital “A” to capital “Z” (i.e., any \ncapital letter), and [  ]  is used to represent the blank character alone. \nAlso, the symbol * represents “any number of” the preceding expression. \nParentheses are used to group components of the expression; they do not \nrepresent characters of the text described. \n1.1.3 Automata and Complexity \nAutomata are essential for the study of the limits of computation. As we \nmentioned in the introduction to the chapter, there are two important issues: \n1.  What can a computer do at all? This study is called “decidability,” and \nthe problems that can be solved by computer are called “decidable.” This \ntopic is addressed in Chapter 9. \n2.  What can a computer do efficiently? This st"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_13",
+        "chunkIndex": 13,
+        "moduleNumber": null,
+        "moduleTitle": "Section 13",
+        "text": "led “decidability,” and \nthe problems that can be solved by computer are called “decidable.” This \ntopic is addressed in Chapter 9. \n2.  What can a computer do efficiently? This study is  called “intractabil- \nity,” and the problems that can be solved by a computer using no more \ntime than some slowly growing function of the size of the input are called \n“tractable.” Often, we take all polynomial functions to be “slowly grow- \ning,” while functions that grow faster than any polynomial are deemed to \ngrow too fast. The subject is studied in Chapter 10. \n1.2 Introduction to Formal Proof \nIf you studied plane geometry in high school any time before the 1990’s, you \nmost likely had to do some detailed “deductive proofs,” where you showed \nthe truth of a statement by a detailed sequence of steps and reasons. While \ngeometry has its practical side (e.g., you need to know the rule for computing"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_14",
+        "chunkIndex": 14,
+        "moduleNumber": null,
+        "moduleTitle": "Section 14",
+        "text": "oofs,” where you showed \nthe truth of a statement by a detailed sequence of steps and reasons. While \ngeometry has its practical side (e.g., you need to know the rule for computing \nthe area of a rectangle if you need to buy the correct amount of carpet for a \nroom), the study of formal proof methodologies was at least as important a \nreason for covering this branch of mathematics in high school. \nIn the USA of the  1990’s it  became popular to teach proof as a matter \nof personal feelings about the statement. While it is  good to feel  the truth \nof a statement you need to use, important techniques of proof are no longer \nmastered in high school. Yet proof is something that every computer scientist \nneeds to understand. Some computer scientists take the extreme view that a \nformal proof of the correctness of a program should go hand-in-hand with the \nwriting of the program itself. We do"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_15",
+        "chunkIndex": 15,
+        "moduleNumber": null,
+        "moduleTitle": "Section 15",
+        "text": "nderstand. Some computer scientists take the extreme view that a \nformal proof of the correctness of a program should go hand-in-hand with the \nwriting of the program itself. We doubt that doing so is productive. On the \nother hand, there are those who say that proof has no place in the discipline of \nprogramming. The slogan “if you are not sure your program is correct, run it \nand see” is commonly offered by this camp."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_16",
+        "chunkIndex": 16,
+        "moduleNumber": null,
+        "moduleTitle": "Section 16",
+        "text": "28 \n1. \nIn \nCHAPTER 1.  AUTOMATA: THE METHODS AND THE MADNESS \n1.  [Si(n + 1); If]  The hypothesis for this part is that n + 1 is even. Thus, \nn is odd. The “if” part of statement S(n) says that after n pushes, the \nautomaton is in state on.  The arc from on to off labeled Push tells us \nthat the (n + 1)st push will cause the automaton to enter state off.  That \ncompletes the proof of the “if” part of S;(n +1). \n2.  [S1(n + 1); Only-if] The hypothesis is that the automaton is in state off \nafter n + 1 pushes. Inspecting the automaton of Fig. 1.8 tells us that the \nonly way to get to state off after one or more moves is to be in state on and \nreceive an input Push. Thus, if we are in state off after n + 1 pushes, we \nmust have been in state on after n pushes. Then, we may use the “only-if” \npart of statement Sz(n) to conclude that n is odd. Consequently, n+ 1 is \neven, which is the desire"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_17",
+        "chunkIndex": 17,
+        "moduleNumber": null,
+        "moduleTitle": "Section 17",
+        "text": ", we \nmust have been in state on after n pushes. Then, we may use the “only-if” \npart of statement Sz(n) to conclude that n is odd. Consequently, n+ 1 is \neven, which is the desired conclusion for the only-if portion of Sj(n + 1). \n3.  [S2(n+1); If] This part is essentially the same as part (1), with the roles of \nstatements S; and S, exchanged, and with the roles of “odd” and “even” \nexchanged. The reader should be able to construct this part of the proof \neasily. \n4.  [S2(n+1); Only-if] This part is essentially the same as part (2), with the \nroles of statements S and S, exchanged, and with the roles of “odd” and \n“even” exchanged. \n‘We can abstract from Example 1.23 the pattern for all mutual inductions: \no Each of the statements must be proved separately in the basis and in the \ninductive step. \no If the statements are “if-and-only-if,” then both directions of each state- \nment must"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_18",
+        "chunkIndex": 18,
+        "moduleNumber": null,
+        "moduleTitle": "Section 18",
+        "text": "Each of the statements must be proved separately in the basis and in the \ninductive step. \no If the statements are “if-and-only-if,” then both directions of each state- \nment must be proved, both in the basis and in the induction. \n5   The Central Concepts of Automata Theory \nthis section we shall introduce the most important definitions of terms that \npervade the theory of automata. These concepts include the “alphabet” (a set \nof symbols), “strings” (a list of symbols from an alphabet), and “language” (a \nset of strings from the same alphabet). \n1.5.1 Alphabets \nAn alphabet is a finite, nonempty set of symbols. Conventionally, we use the \nsymbol T for an alphabet. Common alphabets include: \n1.  ¥ = {0,1}, the binary alphabet."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_19",
+        "chunkIndex": 19,
+        "moduleNumber": null,
+        "moduleTitle": "Section 19",
+        "text": "binary alphabet."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_20",
+        "chunkIndex": 20,
+        "moduleNumber": null,
+        "moduleTitle": "Section 20",
+        "text": "1.5. THE CENTRAL CONCEPTS OF AUTOMATA THEORY 29 \n2.  T ={a,b,...,2}, the set of all lower-case letters. \n3.  The set of all ASCII characters, or the set of all printable ASCII charac- \nters. \n1.5.2 Strings \nA string (or sometimes word) is a finitc sequence of symbols chosen from some \nalphabet. For example, 01101 is a string from the binary alphabet £ = {0,1}. \nThe string 111 is another string chosen from this alphabet. \nThe Empty String \nThe empty string is  the string with zero occurrences of symbols. This string, \ndenoted ¢, is a string that may be chosen from any alphabet whatsoever. \nLength of a String \nIt is  often useful to classify strings by their length, that is,  the number of \npositions for symbols in the string. For instance, 01101 has length 5.  It  is \ncommon to say that the length of a string is  “the number of symbols” in the \nstring; this statement is  colloquially acce"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_21",
+        "chunkIndex": 21,
+        "moduleNumber": null,
+        "moduleTitle": "Section 21",
+        "text": "in the string. For instance, 01101 has length 5.  It  is \ncommon to say that the length of a string is  “the number of symbols” in the \nstring; this statement is  colloquially accepted but not strictly correct. Thus, \nthere arc only two symbols, 0 and 1,  in the string 01101, but there are five \npositions for symbols, and its length is 5. However, you should generally expect \nthat “the number of symbols” can be used when “number of positions” is meant. \nThe standard notation for the length of a string w is  |w|. For example, \n1011| = 3 and |¢| = 0. \nPowers of an Alphabet \nIf T is an alphabet, we can express the set of all strings of a certain length from \nthat alphabet by using an exponential notation. We define £  to be the set of \nstrings of length k, each of whose symbols is in . \nExample 1.24: Note that £° = {e}, regardless of what alphabet £ is.  That \nis, € is the only string whose"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_22",
+        "chunkIndex": 22,
+        "moduleNumber": null,
+        "moduleTitle": "Section 22",
+        "text": "e £  to be the set of \nstrings of length k, each of whose symbols is in . \nExample 1.24: Note that £° = {e}, regardless of what alphabet £ is.  That \nis, € is the only string whose length is 0. \nIf £ = {0,1}, then = = {0, 1}, £% = {00,01,10, 11}, \n£ = {000,001,010,011,100, 101,110, 111} \nand so on. Note that there is a slight confusion between £ and £!. The former \nis an alphabet; its members 0 and 1 are symbols. The latter is a set of strings; \nits members are the strings 0 and 1, each of which is of length 1.  We shall not. \ntry to use separate notations for the two sets, relying on context to make it \nclear whether {0, 1} or similar sets are alphabets or sets of strings. O"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_23",
+        "chunkIndex": 23,
+        "moduleNumber": null,
+        "moduleTitle": "Section 23",
+        "text": "30 CHAPTER 1.  AUTOMATA: THE METHODS AND THE MADNESS \nType Convention for Symbols and Strings \nCommonly, we shall use lower-case letters at the beginning of the alphabet \n(or digits) to denote symbols, and lower-case letters near the end of the \nalphabet, typically w, z, ¥, and 2, to denote strings. You should try to get \nused to this convention, to help remind you of the types of the elements \nbeing discussed. \nThe set of all strings over an alphabet X is conventionally denoted £*. For \ninstance, {0, 1}* = {¢,0,1,00,01,10,11,000,....}. Put another way, \n=32'uz'uziy--- \nSometimes, we wish to exclude the empty string from the set of strings. The \nset of nonempty strings from alphabet X is denoted *. Thus, two appropriate \nequivalences are: \ne  St=3lus?usiuy-.. \no  T* =32t U {e} \nConcatenation of Strings \nLet z and y be strings. Then zy denotes the concatenation of x and y, that \nis,  the"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_24",
+        "chunkIndex": 24,
+        "moduleNumber": null,
+        "moduleTitle": "Section 24",
+        "text": "propriate \nequivalences are: \ne  St=3lus?usiuy-.. \no  T* =32t U {e} \nConcatenation of Strings \nLet z and y be strings. Then zy denotes the concatenation of x and y, that \nis,  the string formed by making a copy of = and following it by a copy of y. \nMore preciscly, if z is the string composed of ¢ symbols 2 = a;as--+a; and y is \nthe string composed of j symbols y = by by - - - b;, then zy is the string of length \ni+ j: Ty = a1a2 -+  aibiba -  -  bj. \nExample 1.25: Let z = 01101 and y = 110. Then zy = 01101110 and \nyz = 11001101. For any string w, the equations ew = we = w hold. That is, \n€ is the identity for concatenation, since when concatenated with any string it \nyields the other string as a result (analogously to the way 0, the identity for \naddition, can be added to any number z and yields z as a result). O \n1.5.3 Languages \nA set of strings all of which are chosen from some £*, wh"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_25",
+        "chunkIndex": 25,
+        "moduleNumber": null,
+        "moduleTitle": "Section 25",
+        "text": "usly to the way 0, the identity for \naddition, can be added to any number z and yields z as a result). O \n1.5.3 Languages \nA set of strings all of which are chosen from some £*, where ¥ is a particular \nalphabet, is called a language. If ¥ is an alphabet, and L C 5*, then L is a \nlanguage over ¥. Notice that a language over £ need not include strings with \nall the symbols of X, so once we have established that L is a language over X, \nwe also know it is a language over any alphabet that is a superset of . \nThe choice of the term “language” may seem strange. However, common \nlanguages can be viewed as sets of strings. An example is English, where the"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_26",
+        "chunkIndex": 26,
+        "moduleNumber": null,
+        "moduleTitle": "Section 26",
+        "text": "1.5. THE CENTRAL CONCEPTS OF AUTOMATA THEORY 31 \ncollection of legal English words is a set of strings over the alphabet that consists \nof all  the letters. Another example is C, or any other programming language, \nwhere the legal programs are a subset of the possible strings that can be formed \nfrom the alphabet of the language. This alphabet is  a subset of the ASCII \ncharacters. The exact alphabet may differ slightly among different programming \nlanguages, but generally includes the upper- and lower-case letters, the digits, \npunctuation, and mathematical symbols. \nHowever, there are also many other languages that appear when we study \nautomata. Some are abstract examples, such as: \n1.  The language of all strings consisting of n 0’s followed by n 1’s, for some \nn > 0:  {01,0011,000111,...}. \n2.  The set of strings of 0’s and 1’s with an equal number of each: \n{¢,01,10,0011,0101, 1001"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_27",
+        "chunkIndex": 27,
+        "moduleNumber": null,
+        "moduleTitle": "Section 27",
+        "text": "trings consisting of n 0’s followed by n 1’s, for some \nn > 0:  {01,0011,000111,...}. \n2.  The set of strings of 0’s and 1’s with an equal number of each: \n{¢,01,10,0011,0101, 1001,...} \n3.  The set of binary numbers whose value is a prime: \n{10,11,101,111,1011,.. } \n4.  ¥* is a language for any alphabet T. \n5.  0, the empty language, is a language over any alphabet. \n6.  {€}, the language consisting of only the empty string, is also a language \nover any alphabet. Notice that @ # {e}; the former has no strings and \nthe latter has one string. \nThe only important constraint on what can be a language is that all alphabets \nare finite. Thus languages, although they can have an infinite number of strings, \nare restricted to consist of strings drawn from one fixed, finite alphabet. \n1.5.4 Problems \nIn automata theory, a problem is the question of deciding whether a given string \nis  a member o"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_28",
+        "chunkIndex": 28,
+        "moduleNumber": null,
+        "moduleTitle": "Section 28",
+        "text": "icted to consist of strings drawn from one fixed, finite alphabet. \n1.5.4 Problems \nIn automata theory, a problem is the question of deciding whether a given string \nis  a member of some particular language. It turns out, as we shall see, that \nanything we more colloquially call a “problem” can be expressed as membership \nin a language. Morec precisely, if £ is an alphabet, and L is a language over £, \nthen the problem L is: \n* Given a string w in X*, decide whether or not w is in L. \nExample 1.26: The problem of testing primality can be expressed by the \nlanguage L, consisting of all binary strings whose value as a binary number is \na prime. That is,  given a string of 0’s and 1’s, say “yes” if the string is  the \nbinary representation of a prime and say “no” if not. For some strings, this"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_29",
+        "chunkIndex": 29,
+        "moduleNumber": null,
+        "moduleTitle": "Section 29",
+        "text": "the \nbinary representation of a prime and say “no” if not. For some strings, this"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_30",
+        "chunkIndex": 30,
+        "moduleNumber": null,
+        "moduleTitle": "Section 30",
+        "text": "32 CHAPTER 1.  AUTOMATA: THE METHODS AND THE MADNESS \nSet-Formers as  a Way to Define Languages \nIt is common to describe a language using a “set-former”: \n{w |  something about w} \nThis expression is read “the set of words w such that (whatever is said \nabout w to the right of the vertical bar).” Examples are: \n1.  {w |  w consists of an equal number of 0’s and 1’s }. \n2.  {w |  w is a binary integer that is prime }. \n3.  {w | w is a syntactically correct C program }. \nIt is also common to replace w by some expression with parameters and \ndescribe the strings in the language by stating conditions on the parame- \nters. Here are some examples; the first with parameter n, the second with \nparameters ¢ and j: \n1.  {0\"1\" |  n > 1}.  Read “the set of 0 to the n 1 to the n such that n \nis greater than or equal to 1,” this language consists of the strings \n{01,0011,000111,...}. Notice that, as"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_31",
+        "chunkIndex": 31,
+        "moduleNumber": null,
+        "moduleTitle": "Section 31",
+        "text": "{0\"1\" |  n > 1}.  Read “the set of 0 to the n 1 to the n such that n \nis greater than or equal to 1,” this language consists of the strings \n{01,0011,000111,...}. Notice that, as with alphabets, we can raise \na single symbol to a power 7 in order to represent n copies of that \nsymbol. \n2.  {0'19 |  0 < i < j}.  This language consists of strings with some 0’s \n(possibly none) followed by at least as many 1’s. \ndecision is easy. For instance, 0011101 cannot be the representation of a prime, \nfor the simple reason that every integer except 0 has a binary representation \nthat begins with 1.  However, it is less obvious whether the string 11101 belongs \nto Ly, so any solution to this problem will have to use significant computational \nresources of some kind: time and/or space, for example. O \nOne potentially unsatisfactory aspect of our definition of “problem” is that \none commonly thinks of"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_32",
+        "chunkIndex": 32,
+        "moduleNumber": null,
+        "moduleTitle": "Section 32",
+        "text": "icant computational \nresources of some kind: time and/or space, for example. O \nOne potentially unsatisfactory aspect of our definition of “problem” is that \none commonly thinks of problems not as decision questions (is or is not the \nfollowing true?) but as requests to compute or transform some input (find the \nbest way to do this task). For instance, the task of the parser in a C compiler \ncan be thought of as a problem in our formal sense, where one is given an ASCII \nstring and asked to decide whether or not the string is a member of L, the set \nof valid C programs. However, the parser does more than decide. It produces a \nparse tree, entries in a symbol table and perhaps more. Worse, the compiler as \na whole solves the problem of turning a C program into object code for some"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_33",
+        "chunkIndex": 33,
+        "moduleNumber": null,
+        "moduleTitle": "Section 33",
+        "text": "le solves the problem of turning a C program into object code for some"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_34",
+        "chunkIndex": 34,
+        "moduleNumber": null,
+        "moduleTitle": "Section 34",
+        "text": "1.5. THE CENTRAL CONCEPTS OF AUTOMATA THEORY 33 \nIs It a Language or a Problem? \nLanguages and problems are really the same thing. Which term we prefer \nto use depends on our point of view. When we care only about strings for \ntheir own sake, e.g., in the set {0\"1\" |  n > 1}, then we tend to think of \nthe set of strings as a language. In the last chapters of this book, we shall \ntend to assign “semantics” to the strings, e.g., think of strings as coding \ngraphs, logical expressions, or even integers. In those cases, where we care \nmore about the thing represented by the string than the string itself, we \nshall tend to think of a set of strings as a problem. \nmachine, which is far from simply answering “yes” or “no” about the validity \nof a program. \nNevertheless, the definition of “problems” as languages has stood the test \nof time as the appropriate way to deal with the important questi"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_35",
+        "chunkIndex": 35,
+        "moduleNumber": null,
+        "moduleTitle": "Section 35",
+        "text": "“no” about the validity \nof a program. \nNevertheless, the definition of “problems” as languages has stood the test \nof time as the appropriate way to deal with the important questions of com- \nplexity theory. In this theory, we are interested in proving lower bounds on \nthe complexity of certain problems. Especially important are techniques for \nproving that certain problems cannot be solved in an amount of time that is \nless than exponential in the size of their input. It turns out that the yes/no \nor language-based version of known problems are just as hard in this sensc, as \ntheir “solve this” versions. \nThat is, if we can prove it is hard to decide whether a given string belongs to \nthe language Lx of valid strings in programming language X, then it stands to \nreason that it will not be easier to translate programs in language X to object \ncode. For if it were easy to generate code,"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_36",
+        "chunkIndex": 36,
+        "moduleNumber": null,
+        "moduleTitle": "Section 36",
+        "text": "strings in programming language X, then it stands to \nreason that it will not be easier to translate programs in language X to object \ncode. For if it were easy to generate code, then we could run the translator, and \nconclude that the input was a valid member of Ly exactly when the translator \nsucceeded in producing object code. Since the final step of determining whether \nobject code has been produced cannot be hard, we can use the fast algorithm \nfor generating the object code to decide membership in Lx efficiently. We thus \ncontradict the assumption that testing membership in Lx is hard. We have a \nproof by contradiction of the statement “if testing membership in Lx is hard, \nthen compiling programs in programming language X is hard.” \nThis technique, showing one problem hard by using its supposed efficient \nalgorithm to solve efficiently another problem that is already known to be"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_37",
+        "chunkIndex": 37,
+        "moduleNumber": null,
+        "moduleTitle": "Section 37",
+        "text": "gramming language X is hard.” \nThis technique, showing one problem hard by using its supposed efficient \nalgorithm to solve efficiently another problem that is already known to be hard, \nis called a “reduction” of the second problem to the first. It is an essential tool \nin the study of the complexity of problems, and it is facilitated greatly by our \nnotion that problems are questions about membership in a language, rather \nthan more general kinds of questions."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_38",
+        "chunkIndex": 38,
+        "moduleNumber": null,
+        "moduleTitle": "Section 38",
+        "text": "2.2 Deterministic Finite Automata \nNow it is time to present the formal notion of a finite automaton, so that we \nmay start to make precise some of the informal arguments and descriptions that \nwe saw in Sections 1.1.1 and 2.1. We begin by introducing the formalism of a \ndeterministic finite automaton, one that is in a single state after rcading any \nsequence of inputs. The term “deterministic” refers to the fact that on each \ninput there is one and only one state to which the automaton can transition from \nits current state. In contrast, “nondeterministic” finite automata, the subject of \nSection 2.3, can be in several states at once. The term “finite automaton” will \nrefer to the deterministic variety, although we shall use “deterministic” or the \nabbreviation DFA normally, to remind the reader of which kind of automaton \nwe are talking about."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_39",
+        "chunkIndex": 39,
+        "moduleNumber": null,
+        "moduleTitle": "Section 39",
+        "text": "46 CHAPTER 2.  FINITE AUTOMATA \n2.2.1 Definition of a Deterministic Finite Automaton \nA deterministic finite automaton consists of: \n1.  A finite set of states, often denoted Q. \n2.  A  finite set of input symbols, often denoted . \n3.  A transition function that takes as arguments a state and an input symbol \nand returns a state. The transition function will commonly be denoted 6. \nIn our informal graph representation of automata, § was represented by \narcs between states and the labels on the arcs. If g is a state, and a is an \ninput symbol, then §(g, a) is that state p such that there is an arc labeled \na from g to p.2 \n4.  A start state, one of the states in Q. \n5.  A set of final or accepting states F'.  The set F is a subset of Q. \nA deterministic finite automaton will often be referred to by its acronym: DFA. \n‘The most succinct representation of a DFA is a listing of the five comp"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_40",
+        "chunkIndex": 40,
+        "moduleNumber": null,
+        "moduleTitle": "Section 40",
+        "text": "e set F is a subset of Q. \nA deterministic finite automaton will often be referred to by its acronym: DFA. \n‘The most succinct representation of a DFA is a listing of the five components \nabove. In proofs we often talk about a DFA in “five-tuple” notation: \nA=(Q.Z,6,0,F) \nwhere A is the name of the DFA, @ is its set of states, ¥ its input symbols, § \nits transition function, go its start state, and F its set of accepting states. \n2.2.2 How a DFA Processes Strings \nThe first thing we need to understand about a DFA is how the DFA decides \nwhether or not to “accept” a sequence of input symbols. The “language” of \nthe DFA is the set of all strings that the DFA accepts. Suppose a1a2+--an is a \nsequence of input symbols. We start out with the DFA in its start state, go. We \nconsult the transition function 4, say &(go,a1) = ¢: to find the state that the \nDFA A enters after processing the first"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_41",
+        "chunkIndex": 41,
+        "moduleNumber": null,
+        "moduleTitle": "Section 41",
+        "text": "ols. We start out with the DFA in its start state, go. We \nconsult the transition function 4, say &(go,a1) = ¢: to find the state that the \nDFA A enters after processing the first input symbol a;.  We process the next \ninput symbol, a3, by evaluating §(q1,a2); let us suppose this state is go.  We \ncontinue in this manner, finding states g3, g4, ...,4s such that 8(gi-1,a:) = ¢ \nfor each i.  If g, is a member of F, then the input a;az -  - a, is accepted, and \nif not then it is “rejected.” \nExample 2.1: Let us formally specify a DFA that accepts all and only the \nstrings of 0’s and 1’s that have the sequence 01 somewhere in the string. We \ncan write this language L as: \n{w |  w is of the form 201y for some strings \nz and y consisting of 0’s and 1's only} \n2More accurately, the graph is a picture of some transition function &, and the arcs of the \ngraph are constructed to reflect the transi"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_42",
+        "chunkIndex": 42,
+        "moduleNumber": null,
+        "moduleTitle": "Section 42",
+        "text": "s \nz and y consisting of 0’s and 1's only} \n2More accurately, the graph is a picture of some transition function &, and the arcs of the \ngraph are constructed to reflect the transitions specified by 4."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_43",
+        "chunkIndex": 43,
+        "moduleNumber": null,
+        "moduleTitle": "Section 43",
+        "text": "2.2. DETERMINISTIC FINITE AUTOMATA 47 \nAnother equivalent description, using parameters = and y to the left  of the \nvertical bar, is: \n{z0ly | = and y are any strings of 0’s and 1’s} \nExamples of strings in the language include 01, 11010, and 100011. Examples \nof strings not in the language include ¢, 0, and 111000. \nWhat do we know about an automaton that can accept this language L? \nFirst, its input alphabet is £ = {0,1}. It has some set of states, @, of which \none, say go, is the start state. This automaton has to remember the important \nfacts about what inputs it has scen so far.  To decide whether 01 is a substring \nof the input, 4 needs to remember: \n1.  Has it  already seen 01? If so,  then it  accepts every sequence of further \ninputs; i.e., it will only be in accepting stales from now on. \n2.  Has it  never seen 01, but its most recent input was 0, so if it now sees a \n1, it."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_44",
+        "chunkIndex": 44,
+        "moduleNumber": null,
+        "moduleTitle": "Section 44",
+        "text": "every sequence of further \ninputs; i.e., it will only be in accepting stales from now on. \n2.  Has it  never seen 01, but its most recent input was 0, so if it now sees a \n1, it.  will have seen 01 and can accept everything it sces from here on? \n3.  Has it never seen 01,  but its  last input was eithcr nonexistent (it just \nstarted) or it last saw a 17 In this case, A cannot accept until it first secs \na 0 and then sees a 1 immediately after. \nThesc three conditions can each be represented by a state. Condition (3) is \nrepresented by the start state, ¢o.  Surely, when just starting, we need to sce \na 0 and then a 1.  But if in state go we next. sce a 1, then we are no closer to \nseeing 01, and so we must stay in state go.  That is, 6(go, 1) = go. \nHowever, if we are in state ¢o and we next sec  a 0, we are in condition (2). \nThat is,  we have ncver seen 01, but we have our 0.  Thus, let"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_45",
+        "chunkIndex": 45,
+        "moduleNumber": null,
+        "moduleTitle": "Section 45",
+        "text": "in state go.  That is, 6(go, 1) = go. \nHowever, if we are in state ¢o and we next sec  a 0, we are in condition (2). \nThat is,  we have ncver seen 01, but we have our 0.  Thus, let  us use g2  to \nrepresent condition (2).  Our transition from ¢o on input 0 is 4(go.0) = ga. \nNow, let us consider the transitions from state g2.  If we sce a 0, we are no \nbetter off than we were, but no worse cither. We have not. seen 01, but 0 was \nthe last symbol, so we are still waiting for a 1.  State ¢» describes this situation \nperfectly, \nso \nwe \nwant \nd(qz2,0) \n= \n¢». \nIf \nwe \nare \nin \nstate \n¢» \nand \nwe \nsee \na \n1 \ninpur, \nwe now know there is  a 0 followed by a 1.  We can go to an accepling statc, \nwhich we shall call g;, and which corresponds to condition (1) above. That \n62, 1) = a1. \nFinally, we must design the transitions for state ¢;.  In this state, we have \nalready scen a 01 sequence, so reg"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_46",
+        "chunkIndex": 46,
+        "moduleNumber": null,
+        "moduleTitle": "Section 46",
+        "text": "and which corresponds to condition (1) above. That \n62, 1) = a1. \nFinally, we must design the transitions for state ¢;.  In this state, we have \nalready scen a 01 sequence, so regardless of what happens, we shall still be in \na situation where we've seen 01, That is, 6(q1,0) = (g1, 1) = . \nThus, Q = {g,q1,42}. As we said, go  is  the start state, and the only \naccepting state is gy;  that is,  F = {@}. The complete specification of the \nautomaton A that accepts the language L of strings that have a 01 substring, \n18 \nA= ({40,91:02},{0:1}.4.q0. {m:}) \nwhere ¢  is the transition function described above. O"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_47",
+        "chunkIndex": 47,
+        "moduleNumber": null,
+        "moduleTitle": "Section 47",
+        "text": "48 CHAPTER 2.  FINITE AUTOMATA \n2.2.3 Simpler Notations for DFA’s \nSpecifying a DFA as a five-tuple with a detailed description of the § transition \nfunction is both tedious and hard to read. There are two preferred notations \nfor describing automata: \n1.  A transition diegram, which is a graph such as the ones we saw in Sec- \ntion 2.1. \n2.  A transition table, which is a tabular listing of the & function, which by \nimplication tells us the set of states and the input alphabet. \nTransition Diagrams \nA transition diagram for  a DFA A = (Q, =,4, qo, F) is a graph defined as follows: \na)  For each state in Q  there is a node. \nb)  For each state g in  @ and cach input symbol a in X, let  §(g,a) = p. \nThen the transition diagram has an arc from node ¢ to node p, labeled \na.  If there are several input symbols that cause transitions from g to p, \nthen the transition diagram can have one arc,"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_48",
+        "chunkIndex": 48,
+        "moduleNumber": null,
+        "moduleTitle": "Section 48",
+        "text": "sition diagram has an arc from node ¢ to node p, labeled \na.  If there are several input symbols that cause transitions from g to p, \nthen the transition diagram can have one arc, labeled by the list of these \nsymbols. \n¢)  There is an arrow into the start state go, labeled Start. This arrow does \nnot originate at any node. \nd)  Nodes corresponding to accepting states (those in F) are marked by a \ndouble circle. States not in F* have a single circle. \nExample 2.2: Figure 2.4 shows the transition diagram for the DFA that we \ndesigned in Example 2.1. We see in that diagram the three nodes that cor- \nrespond to the three states. There is a Start arrow entering the start state, \ngo, and the one accepting state, g, is represented by a double circle. Out of \neach state is one arc labeled 0 and one arc labeled 1  (although the two arcs \nare combined into one with a double label in the case of ;"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_49",
+        "chunkIndex": 49,
+        "moduleNumber": null,
+        "moduleTitle": "Section 49",
+        "text": "is represented by a double circle. Out of \neach state is one arc labeled 0 and one arc labeled 1  (although the two arcs \nare combined into one with a double label in the case of ;). The arcs each \ncorrespond to one of the § facts developed in Example 2.1. O \n1 0 \nStart \n0 1 \nFigurc 2.4: The transition diagram for the DFA accepting all strings with a \nsubstring 01"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_50",
+        "chunkIndex": 50,
+        "moduleNumber": null,
+        "moduleTitle": "Section 50",
+        "text": "2.2. DETERMINISTIC FINITE AUTOMATA 49 \nTransition Tables \nA transition table is a conventional, tabular representation of a function like & \nthat takes two arguments and returns a value. The rows of the table correspond \nto the states, and the columns correspond to the inputs. The entry for the row \ncorresponding to state ¢ and the column corresponding to input a is the state \né(g,a). \nExample 2.3: The transition table corresponding to the function § of Ex- \nample 2.1 is  shown in Fig. 2.5. We have also shown two other features of a \ntransition table. The start state is marked with an arrow, and the accepting \nstates are marked with a star. Since we can deduce the sets of states and in- \nput symbols by looking at the row and column heads, we can now read from \nthe transition table all the information we need to specify the finite automaton \nuniquely. O \nFigure 2.5: Transition table for t"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_51",
+        "chunkIndex": 51,
+        "moduleNumber": null,
+        "moduleTitle": "Section 51",
+        "text": "at the row and column heads, we can now read from \nthe transition table all the information we need to specify the finite automaton \nuniquely. O \nFigure 2.5: Transition table for the DFA of Example 2.1 \n2.2.4 Extending the Transition Function to Strings \nWe have explained informally that the DFA defines a language: the set of all \nstrings that result in a sequence of state transitions from the start state to an \naccepting state. In terms of the transition diagram, the language of a DFA \nis  the set of labels along all  the paths that lead from the start state to any \naccepting state. \nNow, we need to make the notion of the language of a DFA precise. To do \ns0, we define an extended transition function that describes what happens when \nwe start in any state and follow any sequence of inputs. If § is our transition \nfunction, then the extended transition function constructed from ¢ will be"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_52",
+        "chunkIndex": 52,
+        "moduleNumber": null,
+        "moduleTitle": "Section 52",
+        "text": "ribes what happens when \nwe start in any state and follow any sequence of inputs. If § is our transition \nfunction, then the extended transition function constructed from ¢ will be called \n4.  The cxtended transition function is a function that takes a state g and a \nstring w and returns a state p — the state that the automaton reaches when \nstarting in state ¢ and processing the sequence of inputs w.  We dcfine 6 by \ninduction on the length of the input string, as follows: \nBASIS: 5(:], €)  = q.  That is,  if we are in statc g and read no inputs, then we \nare still in state g."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_53",
+        "chunkIndex": 53,
+        "moduleNumber": null,
+        "moduleTitle": "Section 53",
+        "text": "50 CHAPTER 2.  FINITE AUTOMATA \nINDUCTION: Suppose w is a string of the form za; that is, a is the last symbol \nof w, and z is the string consisting of all but the last symbol.? For example, \nw = 1101 is broken into x = 110 and @ = 1. Then \nb(g, w) = 8(b(g,z),a) (2.1) \nNow (2.1) may seem like a lot to take in, but the idea is simple. To compute \n5§(g, w), first compute §(g, z), the state that the automaton is in after processing \nall but the last symbol of w. Suppose this state is p; that is, §(g, z) = p. Then \n(g, w) is what we get by making a transition from state p on input a, the last \nsymbol of w. That is, §(g, w) = 8(p,a). \nExample 2.4: Let us design a DFA to accept the language \nL = {w |  w has both an even number of 0’s and an even number of 1’s} \nIt should not be surprising that the job of the states of this DFA is to count \nboth the number of 0’s and the number of 1’s, but coun"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_54",
+        "chunkIndex": 54,
+        "moduleNumber": null,
+        "moduleTitle": "Section 54",
+        "text": "ven number of 0’s and an even number of 1’s} \nIt should not be surprising that the job of the states of this DFA is to count \nboth the number of 0’s and the number of 1’s, but count them modulo 2. That \nis, the state is used to remember whether the number of 0s seen so far is even or \nodd, and also to remember whether the number of 1’s seen so far is even or odd. \nThere are thus four states, which can be given the following interpretations: \ngo:  Both the number of 0’s seen so far and the number of 1's scen so far are \neven. \ng1:  The number of 0’s seen so far is even, but the number of 1’s seen so far is \nodd. \ng2:  The number of 1’s seen so far is even, but the number of 0’s seen so far is \nodd. \ng3:  Both the number of 0's secn so far and the number of 1’s seen so far are \nodd. \nState go is both the start state and the lone accepting state. It is the start \nstate, because before readi"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_55",
+        "chunkIndex": 55,
+        "moduleNumber": null,
+        "moduleTitle": "Section 55",
+        "text": "e number of 0's secn so far and the number of 1’s seen so far are \nodd. \nState go is both the start state and the lone accepting state. It is the start \nstate, because before reading any inputs, the numbers of 0’s and 1’s seen so \nfar are both zero, and zero is even. It is the only accepting state, because it \ndescribes exactly the condition for a sequence of 0’s and 1’s to be in language \nL. \n‘We now know almost how to specify the DFA for language L. It is \nA= ({g0,91,92,95},{0,1}, 6,90, {a}) \n3Recall our convention that letters at the beginning of the alphabet are symbols, and those \nnear the end of the alphabet are strings. We nced that convention to make sense of the phrase \n“of the form za.”"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_56",
+        "chunkIndex": 56,
+        "moduleNumber": null,
+        "moduleTitle": "Section 56",
+        "text": "2.2. DETERMINISTIC FINITE AUTOMATA 51 \n1 \n1 \n1 \nStart ' \n1 \nFigure 2.6: Transition diagram for the DFA of Example 2.4 \nwhere the transition function ¢ is described by the transition diagram of Fig. 2.6. \nNotice how each input 0 causes the state to cross the horizontal, dashed line. \nThus, after seeing an even number of 0’s we are always above the line, in state \ngo or g; while after seeing an odd number of 0’s we are always below the line, \nin state g» or gs. Likewise, every 1 causes the state to cross the vertical, dashed \nline. Thus, after seeing an even number of 1’s, we are always to the left, in state \n¢o or gz, while after seeing an odd number of 1’s we are to the right, in state g1 \nor g3.  These observations are an informal proof that the four states have the \ninterpretations attributed to them. However, one could prove the correctness \nof our claims about the states formally, by"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_57",
+        "chunkIndex": 57,
+        "moduleNumber": null,
+        "moduleTitle": "Section 57",
+        "text": "tions are an informal proof that the four states have the \ninterpretations attributed to them. However, one could prove the correctness \nof our claims about the states formally, by a mutual induction in the spirit of \nExample 1.23. \nWe can also represent this DFA by a transition table. Figure 2.7 shows this \ntable. However, we are not just concerned with the design of this DFA; we \nwant to use it to illustrate the construction of & from its transition function 6. \nSuppose the input is  110101. Since this string has even numbers of 0’s and 1’s \nboth, we expect it is in the language. Thus, we expect that J(qo, 110101) = go, \nsince qp is the only accepting state. Let us now verify that claim. \nFigure 2.7: Transition table for the DFA of Example 2.4 \nThe check involves computing §(go, w) for each prefix w of 110101, starting \nat ¢ and going in increasing size. The summary of this calculation"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_58",
+        "chunkIndex": 58,
+        "moduleNumber": null,
+        "moduleTitle": "Section 58",
+        "text": "on table for the DFA of Example 2.4 \nThe check involves computing §(go, w) for each prefix w of 110101, starting \nat ¢ and going in increasing size. The summary of this calculation is:"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_59",
+        "chunkIndex": 59,
+        "moduleNumber": null,
+        "moduleTitle": "Section 59",
+        "text": "52 CHAPTER 2.  FINITE AUTOMATA \nStandard Notation and Local Variables \nAfter reading this section, you might imagine that our customary notation \nis  required; that is, you must use & for the transition function, use A for \nthe name of a DFA, and so on. We tend to use the same variables to \ndenote the same thing across all examples, because it helps to remind you \nof the types of variables, much the way a variable i in a program is almost \nalways of integer type. However, we are free to call the components of an \nautomaton, or anything else, anything we wish. Thus, you are free to call \na DFA M and its transition function T if you like. \nMoreover, you should not be surprised that the same variable means \ndifferent things in different contexts. For example, the DFA’s of Examples \n2.1 and 2.4 both were given a transition function called 8.  However, the \ntwo transition functions are each l"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_60",
+        "chunkIndex": 60,
+        "moduleNumber": null,
+        "moduleTitle": "Section 60",
+        "text": "ent things in different contexts. For example, the DFA’s of Examples \n2.1 and 2.4 both were given a transition function called 8.  However, the \ntwo transition functions are each local variables, belonging only to their \nexamples. These two transition functions are very different and bear no \nrelationship to one another. \no 5(a0,€) = go. \no 8(a0,1) = 8(8(a0,€),1) = 8(a0, 1) = q1. \no  8(q0,11) = 6(8(20,1),2) = 8(a1,1) = 0. \no 5(q0,110) = 6(8(g0,11),0) = 6(go, 0) = g. \no 5(g0,1101) = 5(5(0,110),1) = 6(g2, 1) = gs. \n* 3(g0,11010) = 5(b(go,1101),0) = é(gs,0) = q1. \no 8(go,110101) = 6(5(go, 11010), 1) = 8(g1, 1) = go. \na \n2.2.5 The Language of a DFA \nNow, we can define the language of a DFA A = (Q, %, 6, qo, F).  This language \nis denoted L(A), and is defined by \nL(A) = {w |  §(go, w)  is in F} \nThat is, the language of A is the set of strings w that take the start state go to \none of the acc"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_61",
+        "chunkIndex": 61,
+        "moduleNumber": null,
+        "moduleTitle": "Section 61",
+        "text": "is language \nis denoted L(A), and is defined by \nL(A) = {w |  §(go, w)  is in F} \nThat is, the language of A is the set of strings w that take the start state go to \none of the accepting states. If L is L(A) for some DFA A, then we say L is a \nregular language."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_62",
+        "chunkIndex": 62,
+        "moduleNumber": null,
+        "moduleTitle": "Section 62",
+        "text": "2.2. DETERMINISTIC FINITE AUTOMATA 53 \nExample 2.5: As we mentioned earlier, if 4 is the DFA of Example 2.1, then \nL(A) is the set of all strings of 0°’s and 1’s that contain a substring 01. If A is \ninstead the DFA of Example 2.4, then L(A4) is the set of all strings of 0’s and \n1’s whose numbers of 0’s and 1’s arc both even. O \n2.2.6 Exercises for Section 2.2 \nExercise 2.2.1: In Fig. 2.8 is a marble-rolling toy. A marble is  dropped at \nA or B. Levers z;, 22, and z3 cause the marble to fall either to the left or to \nthe right. Whenever a marble cncounters a lever, it causes the lever to reverse \nafter the marble passes, so the next marble will take the opposite branch. \nA B \nR \ni \nc D \nFigure 2.8: A marble-rolling toy \n* a)  Model this toy by a finite automaton. Let the inputs 4 and B represent \nthe input into which the marble is dropped. Let acceptance correspond \nto the marble exitin"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_63",
+        "chunkIndex": 63,
+        "moduleNumber": null,
+        "moduleTitle": "Section 63",
+        "text": "lling toy \n* a)  Model this toy by a finite automaton. Let the inputs 4 and B represent \nthe input into which the marble is dropped. Let acceptance correspond \nto the marble exiting at D; nonacceptance represents a marble exiting at \nC. \n!  b)  Informally describe the language of the automaton. \nc)  Suppose that instead the levers switched before allowing the marble to \npass. How would your answers to parts (a) and (b) change? \n*! Exercise 2.2.2: We defined 4 by breaking the input string into any string \nfollowed by a single symbol (in the inductive part, Equation 2.1). However, we \ninformally think of & as describing what happens along a path with a certain"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_64",
+        "chunkIndex": 64,
+        "moduleNumber": null,
+        "moduleTitle": "Section 64",
+        "text": "54 CHAPTER 2.  FINITE AUTOMATA \nstring of labels, and if so, then it should not matter how we break the input \nstring in the definition of 8.  Show that in fact, §(g,zy) = (6(q, z),y) for any \nstate g and strings z and y.  Hint: Perform an induction on |y|. \n!  Exercise 2.2.3: Show that for any state g, string z, and input symbol a, \n5(q,az) = §(5(q, 0),z). Hint: Use Exercise 2.2.2. \nExercise 2.2.4: Give DFA’s accepting the following languages over the alpha- \nbet {0,1}: \n* a)  The set of all strings ending in 00. \nb) The set of all strings with three consecutive 0's (not necessarily at the \nend). \nc)  The set of strings with 011 as a substring. \n!  Exercise 2.2.5: Give DFA’s accepting the following languages over the alpha- \nbet {0,1}: \na)  The set of all strings such that each block of five consecutive symbols \ncontains at least two 0's. \nb) The set of all strings whose tenth symbol fr"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_65",
+        "chunkIndex": 65,
+        "moduleNumber": null,
+        "moduleTitle": "Section 65",
+        "text": "ver the alpha- \nbet {0,1}: \na)  The set of all strings such that each block of five consecutive symbols \ncontains at least two 0's. \nb) The set of all strings whose tenth symbol from the right end is a 1. \nc)  The set of strings that cither begin or end (or both) with 01. \nd)  The set of strings such that the number of 0s is divisible by five, and the \nnumber of 1s is divisible by 3. \n1!  Exercise 2.2.6: Give DFA’s accepting the following languages over the alpha- \nbet {0,1}: \n* a) The set of all strings beginning with a 1 that, when interpreted as a binary \ninteger, is a multiple of 5.  For example, strings 101, 1010, and 1111 are \nin the language; 0, 100, and 111 are not. \nb)  The set of all strings that, when interpreted in reverse as a binary inte- \nger, is divisible by 5.  Examples of strings in the language are 0, 10011, \n1001100, and 0101. \nExercise 2.2.7: Let A be a DFA and g a p"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_66",
+        "chunkIndex": 66,
+        "moduleNumber": null,
+        "moduleTitle": "Section 66",
+        "text": "n interpreted in reverse as a binary inte- \nger, is divisible by 5.  Examples of strings in the language are 0, 10011, \n1001100, and 0101. \nExercise 2.2.7: Let A be a DFA and g a particular state of A4,  such that \n8(g,a) = ¢ for all input symbols a.  Show by induction on the length of the \ninput that for all input strings w, é(q,w) = ¢ \nExercise 2.2.8: Let A be a DFA and a a particular input symbol of A, such \nthat for all states q of A we have d(q,a) = gq. \na)  Show by induction on 7 that for all n > 0, §(g,a\") = q, where a” is the \nstring consisting of n a's."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_67",
+        "chunkIndex": 67,
+        "moduleNumber": null,
+        "moduleTitle": "Section 67",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA \ne \n& \nb)  Show that either {a}* C L(A) or {a}* N L(A4) = 0. \n*! Exercise 2.2.9: Let A =(Q,X,4,q0, {gs}) be a DFA, and suppose that for all \ne in £ we have d(go,a) = d(qy,a). \na)  Show that for all w # € we have 5(q0,rv) = 3(q/,w). \nb)  Show that if z is a nonempty string in L(A), then for all ¥ > 0, z* (ic., \nz written k times) is also in L(A4). \n*! Exercise 2.2.10: Consider the DFA with the following transition table: \n0]1 \n—AffA]|B \n*B||B|A \nInformally describe the language accepted by this DFA, and prove by induction \non the length of an input string that your description is correct. Hint: When \nsetting up the inductive hypothesis, it is wise to make a statement about what \ninputs get you to each state, not just what inputs get you to the accepting \nstate. \n!  Exercise 2.2.11: Repeat Exercise 2.2.10 for the following transition table: \n0]1 \n++A[B"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_68",
+        "chunkIndex": 68,
+        "moduleNumber": null,
+        "moduleTitle": "Section 68",
+        "text": "hat \ninputs get you to each state, not just what inputs get you to the accepting \nstate. \n!  Exercise 2.2.11: Repeat Exercise 2.2.10 for the following transition table: \n0]1 \n++A[B|A \n*B | C | A \ncijcijc \n2.3 Nondeterministic Finite Automata \nA “nondeterministic” [inite automaton (NFA) has the power to be in  several \nstates at once. This ability is often expressed as an ability to “guess™ something \nabout its input. For instance, when the automaton is used to search for certain \nsequences of characters (c.g., keywords) in a long text string, it  is helpful to \n“gucss” that we are at the beginning of one of those strings and use a sequence of \nstates to do nothing but check that the string appears, character by character. \nWe shall see an example of this type of application in Section 2.4. \nBefore examining applications, we need to define nondeterministic finite \nautomata and show that e"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_69",
+        "chunkIndex": 69,
+        "moduleNumber": null,
+        "moduleTitle": "Section 69",
+        "text": "character. \nWe shall see an example of this type of application in Section 2.4. \nBefore examining applications, we need to define nondeterministic finite \nautomata and show that each one accepts a language that is also accepted by \nsome DFA. That is,  the NFA’s accept exactly the regular languages, just as \nDFA’s do.  However, there arc reasons to think about NFA's. They are often \nmore succinct and easier to design than DFA’s. Moreover, while we can always \nconvert an NFA to a DFA, the latter may have exponentially more states than \nthe NFA; fortunately, cascs of this type arce rare."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_70",
+        "chunkIndex": 70,
+        "moduleNumber": null,
+        "moduleTitle": "Section 70",
+        "text": "56 CHAPTER 2.  FINITE AUTOMATA \n2.3.1 An Informal View of Nondeterministic Finite \nAutomata \nLike the DFA, an NFA has a finite set of states, a finite set of input symbols, \none start state and a set of accepting states. It also has a transition function, \nwhich we shall commonly call §. The difference between the DFA and the NFA \nis in the type of 4.  For the NFA, ¢ is a function that takes a state and input \nsymbol as arguments (like the DFA’s transition function), but returns a set \nof zero, one, or more states (rather than returning exactly one state, as the \nDFA must). We shall start with an example of an NFA, and then make the \ndefinitions precise. \nExample 2.6: Figure 2.9 shows a nondeterministic finite automaton, whose \njob is to accept all and only the strings of 0’s and 1’s that end in 01.  State \ngo is the start state, and we can think of the automaton as being in state go \n(p"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_71",
+        "chunkIndex": 71,
+        "moduleNumber": null,
+        "moduleTitle": "Section 71",
+        "text": "automaton, whose \njob is to accept all and only the strings of 0’s and 1’s that end in 01.  State \ngo is the start state, and we can think of the automaton as being in state go \n(perhaps among other states) whenever it has not yet “guessed” that the final \n01 has begun. It is  always possible that the next symbol does not begin the \nfinal 01, even if that symbol is 0. Thus, state go may transition to itself on both \nOand 1. \n0,1 \nStart @ 0 @ 1   »‘ \nFigure 2.9: An NFA accepting all strings that end in 01 \nHowever, if the next symbol is 0, this NFA also guesses that the final 01 has \nbegun. An arc labeled 0 thus leads from gg to state ¢;.  Notice that there are \ntwo arcs labeled 0 out of go.  The NFA has the option of going either to go or \nto g1, and in fact it does both, as we shall see when we make the definitions \nprecise. In state q;, the NFA checks that the next symbol is 1, and if"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_72",
+        "chunkIndex": 72,
+        "moduleNumber": null,
+        "moduleTitle": "Section 72",
+        "text": "ion of going either to go or \nto g1, and in fact it does both, as we shall see when we make the definitions \nprecise. In state q;, the NFA checks that the next symbol is 1, and if so, it goes \nto state gz and accepts. \nNotice that there is no arc out of gy labeled 0, and there are no arcs at all \nout of g;. In these situations, the thread of the NFA’s existence corresponding \nto those states simply “dies,” although other threads may continue to exist. \nWhile a DFA has exactly one arc out of each state for each input symbol, an \nNFA has no such constraint; we have seen in Fig. 2.9 cases where the number \nof arcs is zero, one, and two, for example. \nFigure 2.10 suggests how an NFA processes inputs. We have shown what \nhappens when the automaton of Fig. 2.9 receives the input sequence 00101. It \nstarts in only its start state, go.  When the first 0 is read, the NFA may go to \neither state g"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_73",
+        "chunkIndex": 73,
+        "moduleNumber": null,
+        "moduleTitle": "Section 73",
+        "text": "what \nhappens when the automaton of Fig. 2.9 receives the input sequence 00101. It \nstarts in only its start state, go.  When the first 0 is read, the NFA may go to \neither state go or state gy, so it does both. These two threads are suggested by \nthe second column in Fig. 2.10. \nThen, the second 0 is  read. State gy may again go to both g and g;. \nHowever, state ¢; has no transition on 0, so it  “dies.” When the third input, a"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_74",
+        "chunkIndex": 74,
+        "moduleNumber": null,
+        "moduleTitle": "Section 74",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA 57 \n% ) \\ % - 9 % = 9 \n\\ a q \\ L1 \n(stuck) \\ \\ \n) % \n(stuck) \n0 0 1 0 1 \nFigurc 2.10: The states an NFA is in during the processing of input sequence \n00101 \n1, occurs, we must consider transitions from both go and g;.  We find that go \ngoes only to go on 1, while g; goes only to g;.  Thus, after reading 001, the NFA \nis in states go and gp. Since g; is an accepting state, the NFA accepts 001. \nHowever, the input is not finished. The fourth input, a 0, causes g,’s thread \nto die, while go goes to both gp and gy.  The last input, a 1, sends go to go and \nq1 to g;. Since we are again in an accepting state, 00101 is accepted. O \n2.3.2 Definition of Nondeterministic Finite Automata \nNow, let us introduce the formal notions associated with nondeterministic finite \nautomata. The differences between DFA’s and NFA'’s will be pointed out as we \ndo. An NFA is"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_75",
+        "chunkIndex": 75,
+        "moduleNumber": null,
+        "moduleTitle": "Section 75",
+        "text": "mata \nNow, let us introduce the formal notions associated with nondeterministic finite \nautomata. The differences between DFA’s and NFA'’s will be pointed out as we \ndo. An NFA is represented essentially like a DFA: \nA=(Q,%,4,00, F) \nwhere: \n.  Q is a finite set of states. \n.  X is a finite sct of input symbols. \n.  o, a member of Q, is the start state. \n.  F, a subset of Q, is the set of final (or accepting) states. \n[ \nNI \nCR \n.  &,  the transition function is a function that takes a state in Q and an \ninput symbol in X as arguments and returns a subset of Q.  Notice that \nthe only difference between an NFA and a DFA is in the type of value \nthat § returns: a set of states in the case of an NFA and a single state in \nthe case of a DFA. \nExample 2.7: The NFA of Fig. 2.9 can be specified formally as \n({20, 21,42},{0,1},6,00, {02})"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_76",
+        "chunkIndex": 76,
+        "moduleNumber": null,
+        "moduleTitle": "Section 76",
+        "text": "tate in \nthe case of a DFA. \nExample 2.7: The NFA of Fig. 2.9 can be specified formally as \n({20, 21,42},{0,1},6,00, {02})"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_77",
+        "chunkIndex": 77,
+        "moduleNumber": null,
+        "moduleTitle": "Section 77",
+        "text": "58 CHAPTER 2.  FINITE AUTOMATA \n0 1 \n= g0 [[ {70, 0} | {20} \na0 {22} \n*q || 0 0 \nFigure 2.11: Transition table for an NFA that accepts all strings ending in 01 \nwhere the transition function § is given by the transition table of Fig. 2.11. O \nNotice that transition tables can be used to specify the transition function \nfor an NFA as well as for a DFA. The only difference is that each entry in the \ntable for the NFA is a set, even if the set is a singleton (has one member). Also \nnotice that when there is no transition at all from a given state on a given input \nsymbol, the proper entry is @, the empty set. \n2.3.3 The Extended Transition Function \nAs for DFA’s, we need to extend the transition function § of an NFA to a \nfunction 4 that takes a state ¢ and a string of input symbols w, and returns the \nset of states that the NFA is in if it starts in state ¢ and processes the string w. \nThe"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_78",
+        "chunkIndex": 78,
+        "moduleNumber": null,
+        "moduleTitle": "Section 78",
+        "text": "FA to a \nfunction 4 that takes a state ¢ and a string of input symbols w, and returns the \nset of states that the NFA is in if it starts in state ¢ and processes the string w. \nThe idea was suggested by Fig. 2.10; in essence d(g,w) is the column of states \nfound after reading w, if q is the lone state in the first column. For instance, \nFig. 2.10 suggests that 6(go,001) = {qo, g2}. Formally, we define 4 for an NFA’s \ntransition function & by: \nBASIS: §(g,€) = {g}. That is, without reading any input symbols, we are only \nin the state we began in. \nINDUCTION: Suppose w is of the form w = za, where a is the final symbol of \nw and z is the rest of w. Also suppose that (g, z) = {p1,p2,...,px}. Let \nK \nU 8(pi,a) = {r1,r2,...,™m} \n=1 \nThen d(g,w) = {r1,72,...,7m}. Less formally, we compute §(g,w) by first \ncomputing (g, ), and by then following any transition from any of these states \nthat is l"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_79",
+        "chunkIndex": 79,
+        "moduleNumber": null,
+        "moduleTitle": "Section 79",
+        "text": "1,r2,...,™m} \n=1 \nThen d(g,w) = {r1,72,...,7m}. Less formally, we compute §(g,w) by first \ncomputing (g, ), and by then following any transition from any of these states \nthat is labeled a. \nExample 2.8: Let us use § to describe the processing of input 00101 by the \nNFA of Fig. 2.9. A summary of the steps is: \n1.  b(go,€) = {g0}- \n2. 8(40,0) = 6(g0,0) = {@0,1}-"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_80",
+        "chunkIndex": 80,
+        "moduleNumber": null,
+        "moduleTitle": "Section 80",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA 59 \n3.  8(g0,00) = 6(0,0) U 6(q1,0) = {g0, 01} U B = {g0,q1}- \n4.  8(g0,001) = 5(0,1) U 8(a1,1) = {90} U {22} = {g0, 02} \n5. 8(g0,0010) = 8(go, 0) U 6(2,0) = {go, 01} U @ = {go, @1} \n6. 8(go,00101) = é(g0,1) U 6(a1,1) = {go} U {22} = {a0, 22}- \nLine (1) is the basis rule. We obtain line (2) by applying & to the lone state, go, \nthat is in the previous set, and get {go,¢1} as a result. Line (3) is obtained by \ntaking the union over the two states in the previous set of what we get when we \napply 4 to them with input 0.  That is, 5(go,0) = {qo0, 41}, while 6(q1,0) = 0. \nFor line (4), we take the union of 6(go, 1) = {go} and 8(g1,1) = {g2}. Lines (5) \nand (6) are similar to lines (3) and (4). O \n2.3.4 The Language of an NFA \nAs we have suggested, an NFA accepts a string w if it is possible to make any \nsequence of choices of next state, while reading th"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_81",
+        "chunkIndex": 81,
+        "moduleNumber": null,
+        "moduleTitle": "Section 81",
+        "text": "nes (3) and (4). O \n2.3.4 The Language of an NFA \nAs we have suggested, an NFA accepts a string w if it is possible to make any \nsequence of choices of next state, while reading the characters of w, and go from \nthe start state to any accepting state. The fact that other choices using the \ninput symbols of w lead to a nonaccepting state, or do not lead to any state at \nall (i.e., the sequence of states “dies”), does not prevent w from being accepted \nby the NFA as a whole. Formally, if A = (Q, 2,4, o, F) is an NFA, then \nL(A) \n= \n{w \n| \n§(qo,w) \nN \nF \n# \n0} \nThat is, L(A) is the set of strings w in £* such that S(qo,w) contains at least \none accepting state. \nExample 2.9: As an example, let us prove formally that the NFA of Fig. 2.9 \naccepts the language L = {w |  w ends in 01}. The proof is a mutual induction \nof the following three statements that characterize the three states: \n1.  §("
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_82",
+        "chunkIndex": 82,
+        "moduleNumber": null,
+        "moduleTitle": "Section 82",
+        "text": "at the NFA of Fig. 2.9 \naccepts the language L = {w |  w ends in 01}. The proof is a mutual induction \nof the following three statements that characterize the three states: \n1.  §(go,w) contains qq for every w. \n2.  §(qo, w) contains g,  if and only if w ends in 0. \n3.  8(go,w) contains g; if and only if w ends in 0L \nTo prove these statements, we need to consider how A can reach cach state; i.e., \nwhat was the last input symbol, and in what state was A just before reading \nthat symbol? R \nSince the language of this automaton is the set of strings w such that 6(go, w) \ncontains g2 (because g is the only accepting state), the proof of these three \nstatements, in particular the proof of (3), guarantees that the language of this \nNFA is the set of strings ending in 01. The proof of the theorem is an induction \non |w|, the length of w, starting with length 0."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_83",
+        "chunkIndex": 83,
+        "moduleNumber": null,
+        "moduleTitle": "Section 83",
+        "text": "anguage of this \nNFA is the set of strings ending in 01. The proof of the theorem is an induction \non |w|, the length of w, starting with length 0."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_84",
+        "chunkIndex": 84,
+        "moduleNumber": null,
+        "moduleTitle": "Section 84",
+        "text": "60 CHAPTER 2.  FINITE AUTOMATA \nBASIS: If |w| = 0, then w = e.  Statement (1) says that (go, €) contains go, \nwhich it  does by the basis part of the definition of . For statement (2), we \nknow that ¢ does not end in 0, and we also know that 3(110, €) does not contain \nq1, again by the basis part of the definition of §.  Thus, the hypotheses of both \ndirections of the if-and-only-if statement are false, and therefore both directions \nof the statement are true. The proof of statement (3) for w = ¢ is essentially \nthe same as the above proof for statement (2). \nINDUCTION: Assume that w = za, where @ is  a symbol, either 0 or 1.  We \nmay assume statements (1) through (3) hold for z, and we need to prove them \nfor w.  That is,  we assume |w|  = n + 1, so |z|  = n.  We assume the inductive \nhypothesis for n and prove it for n + 1. \n1.  We know that 3(qu,:c) contains go.  Since there are trans"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_85",
+        "chunkIndex": 85,
+        "moduleNumber": null,
+        "moduleTitle": "Section 85",
+        "text": "w.  That is,  we assume |w|  = n + 1, so |z|  = n.  We assume the inductive \nhypothesis for n and prove it for n + 1. \n1.  We know that 3(qu,:c) contains go.  Since there are transitions on both \n0 and 1 from go to itself, it  follows that &(go,w) also contains qq,  so \nstatement (1) is proved for w. \n2.  (If) Assume that w ends in 0; i.e., a = 0.  By statement (1) applied to z, \nwe know that d(go,z) contains go.  Since there is a transition from go to \n1 on input 0, we conclude that d(go, w) contains g;. \n(Only-if) Suppose 8(go,w) contains ¢;. If we look at  the diagram of \nFig. 2.9, we see that the only way to get into state ¢ is  if  the input \nsequence w is of the form 0. That is  cnough to prove the “only-if” \nportion of statement (2). \n3.  (If) Assume that w ends in 01. Then if w = za, we knowAthat. a=1and \nz ends in 0. By statement (2) applied to z, we know that 6(go, z) contains"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_86",
+        "chunkIndex": 86,
+        "moduleNumber": null,
+        "moduleTitle": "Section 86",
+        "text": "if” \nportion of statement (2). \n3.  (If) Assume that w ends in 01. Then if w = za, we knowAthat. a=1and \nz ends in 0. By statement (2) applied to z, we know that 6(go, z) contains \n1. Since there is a transition from g to g on input 1, we conclude that \n6(go,w) contains gs. \n(Only-if) Suppose 5(go, w) contains g5. Looking at the diagram of Fig. 2.9, \nwe discover that the only way to get to state g is for w to be of the form \nz1, where 6(go, ) contains ¢,.  By statement (2) applied to z, we know \nthat z ends in 0.  Thus, w ends in 01, and we have proved statement (3). \na \n2.3.5 Equivalence of Deterministic and Nondeterministic \nFinite Automata \nAlthough there are many languages for which an NFA is easier to construct \nthan a DFA, such as the language (Example 2.6) of strings that end in 01, it is \na surprising fact that every language that can be described by some NFA can \nalso be describ"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_87",
+        "chunkIndex": 87,
+        "moduleNumber": null,
+        "moduleTitle": "Section 87",
+        "text": "truct \nthan a DFA, such as the language (Example 2.6) of strings that end in 01, it is \na surprising fact that every language that can be described by some NFA can \nalso be described by some DFA. Moreover, the DFA in practice has about as \nmany states as the NFA, although it often has more transitions. In the worst \ncase, however, the smallest DFA can have 2\" states while the smallest NFA for \nthe same language has only n states."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_88",
+        "chunkIndex": 88,
+        "moduleNumber": null,
+        "moduleTitle": "Section 88",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA 61 \nThe proof that DFA’s can do whatever NFA’s can do involves an important \n“construction” called the subset construction because it involves constructing all \nsubsets of the set of states of the NFA. In general, many proofs about automata \ninvolve constructing one automaton from another. It is  important for us to \nobserve the subset construction as an example of how one formally describes one \nautomaton in terms of the states and transitions of another, without knowing \nthe specifics of the latter automaton. \nThe subset construction starts from an NFA N = (Qn, Z, 8y, 90, Fn). Its \ngoal is the description of a  DFA D = (Qp, Z,0p, {0}, Fp) such that L(D) = \nL(N). Notice that the input alphabets of the two automata are the same, and \nthe start state of D is the set containing only the start state of N. The other \ncomponents of D are constructed as fo"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_89",
+        "chunkIndex": 89,
+        "moduleNumber": null,
+        "moduleTitle": "Section 89",
+        "text": "at the input alphabets of the two automata are the same, and \nthe start state of D is the set containing only the start state of N. The other \ncomponents of D are constructed as follows. \ne  Qp is  the set of subsets of Qn; i.e., Qp is  the power set of Q. Note \nthat if Qn has n states, then Qp will have 2\" states. Often, not all these \nstates are accessible from the start state of @p. Inaccessible states can \nbe “thrown away,” so effectively, the number of states of D may be much \nsmaller than 27, \no Fp is the set of subsets S of Qn such that SN Fy # 0.  That is, Fp is \nall sets of N’s states that include at least one accepting state of N. \no For each set S C Qn and for each input symbol @ in £, \noS =  | éneo) \npin S \nThat is,  to compute 6p(S,a) we look at all the states p in S, see what \nstates N goes to from p on input a, and take the union of all those states. \n|l  o |  1 \nofe [] \n{"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_90",
+        "chunkIndex": 90,
+        "moduleNumber": null,
+        "moduleTitle": "Section 90",
+        "text": "pin S \nThat is,  to compute 6p(S,a) we look at all the states p in S, see what \nstates N goes to from p on input a, and take the union of all those states. \n|l  o |  1 \nofe [] \n{0} || {20, 2} | {20} \n{a} || 0 {g2} \n{2} || O 0 \n{a0, a1} || {20, 2} | {%0,92} \n*{00, 02} || {a0, @1} | {20} \n*{g1,g2} || 0 {a2} \n*{90,91,92} || {00, 01} | {90.22} \nFigure 2.12: The complete subset construction from Fig. 2.9 \nExample 2.10: Let N be the automaton of Fig. 2.9 that accepts all strings \nthat end in 01.  Since N’s set of states is {go, 71,92}, the subset construction"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_91",
+        "chunkIndex": 91,
+        "moduleNumber": null,
+        "moduleTitle": "Section 91",
+        "text": "62 CHAPTER 2.  FINITE AUTOMATA \nproduces a DFA with 2% = 8 states, corresponding to all the subsets of these \nthree states. Figure 2.12 shows the transition table for these eight states; we \nshall show shortly the details of how some of these entries are computed. \nNotice that this transition table belongs to a deterministic finite automaton. \nEven though the entries in the table are sets, the states of the constructed DFA \nare sets. To make the point clearer, we can invent new names for these states, \ne.g., A for 0, B for {go}, and so on. The DFA transition table of Fig 2.13 defines \nexactly the same automaton as Fig. 2.12, but makes clear the point that the \nentries in the table arc single states of the DFA. \n: \nB \nby \nby \nSRR \nVIS \n(g \nFigure 2.13: Renaming the states of Fig. 2.12 \nOf the eight states in Fig. 2.13, starting in the start state B, we can only \nreach states B, E, and F."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_92",
+        "chunkIndex": 92,
+        "moduleNumber": null,
+        "moduleTitle": "Section 92",
+        "text": ": \nB \nby \nby \nSRR \nVIS \n(g \nFigure 2.13: Renaming the states of Fig. 2.12 \nOf the eight states in Fig. 2.13, starting in the start state B, we can only \nreach states B, E, and F. The other five states are inaccessible from the start \nstate and may as well not be there. We often can avoid the exponential-time step \nof constructing transition-table entries for every subset of states if we perform \n“lazy evaluation” on the subsets, as follows. \nBASIS: We know for certain that the singleton set consisting only of N’s start \nstate is accessible. \nINDUCTION: Suppose we have determined that set S of states is  accessible. \nThen for each input symbol a, compute the set of states 6p(S, e); we know that \nthese sets of states will also be accessible. \nFor the example at hand, we know that {go} is a state of the DFA D. We \nfind that 6p({go},0) = {g0,q1} and 6n({go},1) = {qo}. Both these facts are"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_93",
+        "chunkIndex": 93,
+        "moduleNumber": null,
+        "moduleTitle": "Section 93",
+        "text": "tates will also be accessible. \nFor the example at hand, we know that {go} is a state of the DFA D. We \nfind that 6p({go},0) = {g0,q1} and 6n({go},1) = {qo}. Both these facts are \nestablished by looking at the transition diagram of Fig. 2.9 and observing that \non 0 there are arcs out of g to both go and ¢, while on 1 there is an arc only \nto gop.  We thus have one row of the transition table for the DFA: the second \nrow in Fig. 2.12. \nOne of the two sets we computed is “old”; {go} has already becn considered. \nHowever, the other — {go, 1} — is new and its transitions must be computed. \nWe find 8p({90,¢:1},0) = {90,¢1} and 6p({g0,71 },1)  = {go,¢2}. For instance, \nto see the latter calculation, we know that"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_94",
+        "chunkIndex": 94,
+        "moduleNumber": null,
+        "moduleTitle": "Section 94",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA 63 \n5p({g0,01},1) = 8w (g0, 1) U n (a1, 1) = {90} U {g2} = {20, 92} \n‘We now have the fifth row of Fig. 2.12, and we have discovered onc new \nstate of D, which is {go,g2}. A similar calculation tells us \n0p({g0,92},0) = n(g0,0) U 8 (g2,0) = {90,01} U 0 = {do, 11} \n6p({20,92},1) = 6w (g0, 1) U &~ (g2, 1) = {90} U 0 = {q0} \nThese calculations give us the sixth row of Fig. 2.12, but it gives us only sets \nof states that we have already seen. \nThus, the subset construction has converged; we know all  the accessible \nstates and their transitions. The entire DFA is shown in Fig. 2.14. Notice that \nit has only three states, which is, by coincidence, exactly the same number of \nstates as the NFA of Fig. 2.9, from which it was constructed. However, the DFA \nof Fig. 2.14 has six transitions, compared with the four transitions in Fig. 2.9. \no \n) \nStart \n1 \nFigu"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_95",
+        "chunkIndex": 95,
+        "moduleNumber": null,
+        "moduleTitle": "Section 95",
+        "text": "tes as the NFA of Fig. 2.9, from which it was constructed. However, the DFA \nof Fig. 2.14 has six transitions, compared with the four transitions in Fig. 2.9. \no \n) \nStart \n1 \nFigure 2.14: The DFA constructed from the NFA of Fig 2.9 \nWe need to show formally that the subset construction works, although \nthe intuition was suggested by the examples. After reading sequence of input \nsymbols w, the constructed DFA is in one state that is the set of NFA states \nthat the NFA would be in after rcading w.  Since the accepting states of the \nDFA are those sets that include at least one accepting state of the NFA, and the \nNFA also accepts if it gets into at least one of its accepting states, we may then \nconclude that the DFA and NFA accept exactly the same strings, and therefore \naccept the same language. \nTheorem 2.11: If D = (Qp,%,8p, {0}, Fp) is the DFA constructed from \nNFA N = (Q~,Z, 0N, g0"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_96",
+        "chunkIndex": 96,
+        "moduleNumber": null,
+        "moduleTitle": "Section 96",
+        "text": "he DFA and NFA accept exactly the same strings, and therefore \naccept the same language. \nTheorem 2.11: If D = (Qp,%,8p, {0}, Fp) is the DFA constructed from \nNFA N = (Q~,Z, 0N, g0, Fn) by the subset construction, then L(D) = L(N). \nPROOF: What we actually prove first, by induction on |wl|, is that \nn({e0}, w) = Sn(g0, w) \nNotice that each of the § functions returns a set of states from Qw, but 33 \ninterprets this set as one of the states of Qp (which is the power set of Qn), \nwhile o interprets this set as a subset of Qn."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_97",
+        "chunkIndex": 97,
+        "moduleNumber": null,
+        "moduleTitle": "Section 97",
+        "text": "64 CHAPTER 2.  FINITE AUTOMATA \nBASIS: Let [w] = 0; that is, w = €.  By the basis definitions of § for DFA’s and \nNFA’s, both p({go}, €) and dn(go, ) are {go}- \nINDUCTION: Let w be of length n + 1, and assume the statement for length \nn.  Break w up as w = za, where o is the final symbol of w.  By the induc- \ntive hypothesis, dp({go},2) = dn(g0,z). Let both these sets of N's states be \n{p1,P2,-..,Px}- . \nThe inductive part of the definition of § for NFA’s tells us \nk \nnlgo,w) =  | on(mira) (2.2) \ni=1 \nThe subset construction, on the other hand, tells us that \nI3 \nSp({p1,p2,-..,p}0) =  | On(pir0) (2:3) \ni=1 \nNow, let  us use (2.3) and the fact that 30({qo),z) = {p1,P2---, P&} in the \ninductive part of the definition of ¢ for DFA’s: \nR \ndp({a0},w) = 6p(8p ({0}, 2)s0) = Sp({P1,02---,},0) =  | On(pir0) \n! 24) \nThus, Equations (2.2) and (2.4) demonstrate that dp({go},w) = én(go,w)- \nWhen we o"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_98",
+        "chunkIndex": 98,
+        "moduleNumber": null,
+        "moduleTitle": "Section 98",
+        "text": "tion of ¢ for DFA’s: \nR \ndp({a0},w) = 6p(8p ({0}, 2)s0) = Sp({P1,02---,},0) =  | On(pir0) \n! 24) \nThus, Equations (2.2) and (2.4) demonstrate that dp({go},w) = én(go,w)- \nWhen we observe that D and N both accept w if and only if §p({go},w) or \n8n (g0, w), respectively, contain a state in Fy, we have a complete proof that \nL(D)=L(N). O \nTheorem 2.12: A language L is accepted by some DFA if and only if L is \naccepted by some NFA. \nPROOF: (If) The “if\" part is the subset construction and Theorem 2.11. \n(Only-if) This part is easy; we have only to convert a DFA into an identical NFA. \nPut intuitively, if we have the transition diagram for a DFA, we can also inter- \npret it as the transition diagram of an NFA, which happens to have exactly one \nchoice of transition in any situation. More formally, let D = (Q, Z,4p, go, F) \nbe a DFA. Define N = (Q, Z, dn, qo, F) to be the equivalent NFA, where"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_99",
+        "chunkIndex": 99,
+        "moduleNumber": null,
+        "moduleTitle": "Section 99",
+        "text": "happens to have exactly one \nchoice of transition in any situation. More formally, let D = (Q, Z,4p, go, F) \nbe a DFA. Define N = (Q, Z, dn, qo, F) to be the equivalent NFA, where oy is \ndefined by the rule: \n* 1 6p(g,a) = p, then dn(g,0) = {p}. \nIt is then easy to show by induction on |w|, that if 8p(go, w) = p then \ndn(g,w) = {p} \nWe leave the proof to the reader. As a consequence, w is accepted by D if and \nonly if it is accepted by N; i.e., L(D) = L(N). O"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_100",
+        "chunkIndex": 100,
+        "moduleNumber": null,
+        "moduleTitle": "Section 100",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA 65 \n2.3.6 A Bad Case for the Subset Construction \nIn Example 2.10 we found that the DFA had no more states than the NFA. \nAs we mentioned, it is quite common in practice for the DFA to have roughly \nthe same number of states as the NFA from which it is constructed. However, \nexponential growth in the number of states is possible; all the 2\" DFA states \nthat we could construct from an n-state NFA may turn out to be accessible. The \nfollowing example does not quite reach that bound, but it is an understandable \nway to reach 2\" states in the smallest DFA that is equivalent to an n + 1-state \nNFA. \nExample 2.13: Consider the NFA N of Fig. 2.15. L(N) is the set of all strings \nof 0’s and 1’s such that the nth symbol from the end is 1.  Intuitively, a  DFA \nD that accepts this language must remember the last n symbols it  has read. \nSince any of 2\" subsets"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_101",
+        "chunkIndex": 101,
+        "moduleNumber": null,
+        "moduleTitle": "Section 101",
+        "text": "f 0’s and 1’s such that the nth symbol from the end is 1.  Intuitively, a  DFA \nD that accepts this language must remember the last n symbols it  has read. \nSince any of 2\" subsets of the last n symbols could have been 1, if D has fewer \nthan 2\" states, then there would be some state g such that D can be in state ¢ \nafter reading two different sequences of n bits, say ;a2 -an and byb; -  - by \nSince the sequences are different, they must differ in some position, say \na;  # b;.  Suppose (by symmetry) that ¢;  = 1 and b = 0.  If i = 1,  then ¢ \nmust be both an accepting state and a nonaccepting state, since ejaz ---a, is \naccepted (the nth symbol from the end is 1) and bybz---by is not. If i  > 1, \nthen consider the state p that D enters after reading i — 1 0’s. Then p must \nbe both accepting and nonaccepting, since ;@41 -+ - 6,00+ -0 is accepted and \nbibit1---bn00---0 is not. \n0,1 \nS‘m' 1"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_102",
+        "chunkIndex": 102,
+        "moduleNumber": null,
+        "moduleTitle": "Section 102",
+        "text": "the state p that D enters after reading i — 1 0’s. Then p must \nbe both accepting and nonaccepting, since ;@41 -+ - 6,00+ -0 is accepted and \nbibit1---bn00---0 is not. \n0,1 \nS‘m' 1   I 0,1 0,1 0,_1.- \nFigure 2.15: This NFA has no equivalent DFA with fewer than 2\" states \nNow, let us see how the NFA N of Fig. 2.15 works. There is a state go that \nthe NFA is  always in,  regardless of what inputs have been read. If the next \ninput is 1, N may also “guess” that this 1 will be the nth symbol from the end, \n80 it  goes to state ¢,  as well as go. From state gy,  any input takes N to g3, \nthe next input takes it to g3, and so on, until n» — 1 inputs later, it is in the \naccepting state ¢,. The formal statement of what the states of N do is: \n1.  N is in state qo after reading any sequence of inputs w. \n2.  N is in state g;, for i  = 1,2,...,n, after reading input sequence w if and \nonly if the"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_103",
+        "chunkIndex": 103,
+        "moduleNumber": null,
+        "moduleTitle": "Section 103",
+        "text": "t the states of N do is: \n1.  N is in state qo after reading any sequence of inputs w. \n2.  N is in state g;, for i  = 1,2,...,n, after reading input sequence w if and \nonly if the ith symbol from the end of w is 1;  that is,  w is of the form \nzlayaz -  - @iy, where the a;’s are cach input symbols. \n‘We shall not prove these statements formally; the proof is an easy induction \non |w|, mimicking Example 2.9. To complete the proof that the automaton"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_104",
+        "chunkIndex": 104,
+        "moduleNumber": null,
+        "moduleTitle": "Section 104",
+        "text": "66 CHAPTER 2.  FINITE AUTOMATA \nThe Pigeonhole Principle \nIn Example 2.13 we used an important reasoning technique called the \npigeonhole principle. Colloquially, if you have more pigeons than pigeon- \nholes, and each pigeon flies into some pigeonhole, then there must be at \nleast one hole that has more than one pigeon. In our example, the “pi- \ngeons” are the sequences of n bits, and the “pigeonholes” are the states. \nSince there are fewer states than sequences, one state must be assigned \ntwo sequences. \nThe pigeonhole principle may appear obvious, but it actually depends \non the number of pigeonholes being finite. Thus, it  works for finite-state \nautomata, with the states as pigeonholes, but does not apply to other \nkinds of automata that have an infinite number of states. \nTo see why the finiteness of the number of pigconholes is essential, \nconsider the infinite situation where the"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_105",
+        "chunkIndex": 105,
+        "moduleNumber": null,
+        "moduleTitle": "Section 105",
+        "text": "to other \nkinds of automata that have an infinite number of states. \nTo see why the finiteness of the number of pigconholes is essential, \nconsider the infinite situation where the pigeonholes correspond to integers \n1,2,.... Number the pigeons 0,1,2,... ,  so there is one more pigeon than \nthere are pigeonholes. However, we can send pigeon z to hole i + 1 for all \ni > 0. Then each of the infinite number of pigcons gets a pigeonhole, and \nno two pigeons have to share a pigeonhole. \naccepts exactly those strings with a 1 in the nth position from the end, we \nconsider statement (2) with i = n.  That says N is  in state g, if and only if \nthe nth symbol from the end is 1.  But g, is the only accepting state, so that \ncondition also characterizes exactly the set of strings accepted by N. O \n2.3.7 Exercises for Section 2.3 \n* Exercise 2.3.1: Convert to a DFA the following NFA:"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_106",
+        "chunkIndex": 106,
+        "moduleNumber": null,
+        "moduleTitle": "Section 106",
+        "text": "at \ncondition also characterizes exactly the set of strings accepted by N. O \n2.3.7 Exercises for Section 2.3 \n* Exercise 2.3.1: Convert to a DFA the following NFA:"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_107",
+        "chunkIndex": 107,
+        "moduleNumber": null,
+        "moduleTitle": "Section 107",
+        "text": "2.3. NONDETERMINISTIC FINITE AUTOMATA 67 \nDead States and DFA’s Missing Some Transitions \nWe have formally defined a DFA to have a transition from any state, \non any input symbol, to exactly one state. However, sometimes, it  is \nmore convenient to design the DFA to “die” in situations where we know \nit is  impossible for any extension of the input sequence to be accepted. \nFor instance, obscrve the automaton of Fig. 1.2, which did its job by \nrecognizing a single keyword, then, and nothing else. Technically, this \nautomaton is not a DFA, because it  lacks transitions on most symbols \nfrom cach of its states. \nHowever, such an automaton is an NFA. If we usc the subset construc- \ntion to convert it to a DFA, the automaton looks almost the same, but it \nincludes a dead state, that is,  a nonaccepting state that goes to itself on \nevery possible input symbol. The dead state corresponds to @"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_108",
+        "chunkIndex": 108,
+        "moduleNumber": null,
+        "moduleTitle": "Section 108",
+        "text": "automaton looks almost the same, but it \nincludes a dead state, that is,  a nonaccepting state that goes to itself on \nevery possible input symbol. The dead state corresponds to @, the empty \nset of states of the automaton of Fig. 1.2. \nIn general, we can add a dead state to any automaton that has no \nmore than one transition for any state and input symbol. Then, add a \ntransition to the dead state from each other state g, on all input symbols \nfor which ¢ has no other transition. The result will be 2 DFA in the strict \nsense. Thus, we shall sometimes refer to an automaton as a DFA if it has \nat most one transition out of any state on any symbol, rather than if it \nhas ezactly one transition. \n!  Exercise 2.3.3: Convert the following NFA to a DFA and informally describe \nthe language it accepts. \n!  Exercise 2.3.4: Give nondeterministic finite automata to accept the following \nlanguages"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_109",
+        "chunkIndex": 109,
+        "moduleNumber": null,
+        "moduleTitle": "Section 109",
+        "text": "3: Convert the following NFA to a DFA and informally describe \nthe language it accepts. \n!  Exercise 2.3.4: Give nondeterministic finite automata to accept the following \nlanguages. Try to take advantage of nondetcrminism as much as possible. \n* a) The set of strings over alphabet {0, 1,...,9} such that the final digit has \nappeared before. \nb)  The set of strings over alphabet {0,1,...,9} such that the final digit has \nnot appeared before. \nc)  The set of strings of 0’s and 1’s such that there are two 0’s separated by \na number of positions that is a multiple of 4.  Note that 0 is an allowable \nmultiple of 4."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_110",
+        "chunkIndex": 110,
+        "moduleNumber": null,
+        "moduleTitle": "Section 110",
+        "text": "68 CHAPTER 2.  FINITE AUTOMATA \nExercise 2.3.5: In the only-if portion of Theorem 2.12 we omitted the proof \nby induction on |w| that if dp(go,w) = p then dn(go,w) = {p}. Supply this \nproof. \nExercise 2.3.6: In the box on “Dead States and DFA’s Missing Some Tran- \nsitions,” we claim that if V is an NFA that has at most one choice of state for \nany state and input symbol (i.c., 8(g, a) never has size greater than 1), then the \nDFA D constructed from N by the subset construction has exactly the states \nand transitions of V plus transitions to a new dead state whenever N is missing \na transition for a given state and input symbol. Prove this contention. \nExercise 2.3.7: In Example 2.13 we claimed that the NFA N is in state g;, \nfor ¢ = 1,2,...,n, after reading input sequence w if and only if the ith symbol \nfrom the end of w is  1.  Prove this claim. \n2.4 An Application: Text Search \nIn thi"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_111",
+        "chunkIndex": 111,
+        "moduleNumber": null,
+        "moduleTitle": "Section 111",
+        "text": "in state g;, \nfor ¢ = 1,2,...,n, after reading input sequence w if and only if the ith symbol \nfrom the end of w is  1.  Prove this claim. \n2.4 An Application: Text Search \nIn this section, we shall see that the abstract study of the previous section, \nwhere we considered the “problem” of deciding whether a sequence of bits ends \nin 01, is actually an excellent model for several real problems that appear in \napplications such as Web search and extraction of information from text. \n2.4.1 Finding Strings in Text \nA common problem in the age of the Web and other on-line text repositories \nis  the following. Given a set of words, find all  documents that contain one \n(or all) of those words. A search engine is a popular example of this process. \nThe search engine uses a particular technology, called inverted indezes, where \nfor each word appearing on the Web (there are 100,000,000 different"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_112",
+        "chunkIndex": 112,
+        "moduleNumber": null,
+        "moduleTitle": "Section 112",
+        "text": "opular example of this process. \nThe search engine uses a particular technology, called inverted indezes, where \nfor each word appearing on the Web (there are 100,000,000 different words), \na list of all the places where that word occurs is stored. Machines with very \nlarge amounts of main memory keep the most common of these lists available, \nallowing many people to search for documents at once. \nInverted-index techniques do not make use of finite automata, but they also \ntake very large amounts of time for crawlers to copy the Web and set up the \nindexes. There are a number of related applications that are unsuited for in- \nverted indexes, but are good applications for automaton-based techniques. The \ncharacteristics that make an application suitable for searches that use automata \nare: \n1.  The repository on which the search is conducted is rapidly changing. For \nexample: \n(a)  Every"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_113",
+        "chunkIndex": 113,
+        "moduleNumber": null,
+        "moduleTitle": "Section 113",
+        "text": "eristics that make an application suitable for searches that use automata \nare: \n1.  The repository on which the search is conducted is rapidly changing. For \nexample: \n(a)  Every day, news analysts want to search the day’s on-line news arti- \ncles for relevant topics. For example, a financial analyst might search \nfor certain stock ticker symbols or names of companies."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_114",
+        "chunkIndex": 114,
+        "moduleNumber": null,
+        "moduleTitle": "Section 114",
+        "text": "2.4. AN APPLICATION: TEXT SEARCH 69 \n(b)  A “shopping robot” wants to search for the current prices charged \nfor the items that its clients request. The robot will retrieve current \ncatalog pages from the Web and then search those pages for words \nthat suggest a price for a particular item. \n2.  The documents to be searched cannot be cataloged. For example, Ama- \nzon.com does not make it easy for crawlers to find all the pages for all the \nbooks that the company sells. Rather, these pages are generated “on the \nfly” in response to queries. However, we could send a query for books on \na certain topic, say “finite automata,” and then search the pages retrieved \nfor certain words, e.g., “excellent” in a review portion. \n2.4.2 Nondeterministic Finite Automata for Text Search \nSuppose we are given a  set of words, which we shall call the keywords, and we \nwant to find occurrences of any of th"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_115",
+        "chunkIndex": 115,
+        "moduleNumber": null,
+        "moduleTitle": "Section 115",
+        "text": "tion. \n2.4.2 Nondeterministic Finite Automata for Text Search \nSuppose we are given a  set of words, which we shall call the keywords, and we \nwant to find occurrences of any of these words. In applications such as these, a \nuseful way to proceed is to design a nondeterministic finite automaton, which \nsignals, by entering an accepting state, that it has seen one of the keywords. \nThe text of a document is fed, one character at a time to this NFA, which then \nrecognizes occurrences of the keywords in this text. There is a simple form to \nan NFA that recognizes a set of keywords. \n1.  There is a start state with a transition to itself on every input symbol, \ne.g. every printable ASCII character if we are examining text. Intuitively, \nthe start state represents a “guess” that we have not yet begun to sce one \nof the keywords, even if we have seen some letters of one of these words. \n2.  Fo"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_116",
+        "chunkIndex": 116,
+        "moduleNumber": null,
+        "moduleTitle": "Section 116",
+        "text": "ng text. Intuitively, \nthe start state represents a “guess” that we have not yet begun to sce one \nof the keywords, even if we have seen some letters of one of these words. \n2.  For each keyword a1 a3  - - - ax, there are k states, say ¢1,¢z,-..,q. There \nis a transition from the start state to g; on symbol a1, a transition from \nq1 to g2 on symbol a3, and so on. The state g is an accepting state and \nindicates that the keyword aja; -  -  -  a; has been found. \nExample 2.14: Suppose we want to design an NFA to recognize occurrences \nof the words web and ebay. The transition diagram for the NFA designed using \nthe rules above is in Fig. 2.16. State 1 is the start state, and we use Z to stand \nfor the set of all printable ASCII characters. States 2 through 4 have the job \nof recognizing web, while states 5 through 8 recognize ebay. O \nOf course the NFA is  not a program. We have two major"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_117",
+        "chunkIndex": 117,
+        "moduleNumber": null,
+        "moduleTitle": "Section 117",
+        "text": "printable ASCII characters. States 2 through 4 have the job \nof recognizing web, while states 5 through 8 recognize ebay. O \nOf course the NFA is  not a program. We have two major choices for an \nimplementation of this NFA. \n1.  Write a program that simulates this NFA by computing the set of states \nit is in after reading each input symbol. The simulation was suggested in \nFig. 2.10. \n2.  Convert the NFA to an equivalent DFA using the subset construction. \nThen simulate the DFA directly."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_118",
+        "chunkIndex": 118,
+        "moduleNumber": null,
+        "moduleTitle": "Section 118",
+        "text": "70 CHAPTER 2.  FINITE AUTOMATA \n- b a \nFigure 2.16: An NFA that searches for the words web and ebay \nSome text-processing programs, such as advanced forms of the UNIX grep \ncommand (egrep and fgrep) actually use a mixture of these two approaches. \nHowever, for our purposes, conversion to a DFA is easy and is guaranteed not \nto increase the number of states. \n2.4.3 A DFA to Recognize a Set of Keywords \nWe can apply the subset construction to any NFA. However, when we apply that \nconstruction to an NFA that was designed from a set of keywords, according to \nthe strategy of Section 2.4.2, we find that the number of states of the DFA is \nnever greater than the number of states of the NFA. Since in the worst case the \nnumber of states exponentiates as we go to the DFA, this observation is good \nnews and explains why the method of designing an NFA for keywords and then \nconstructing a DFA from"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_119",
+        "chunkIndex": 119,
+        "moduleNumber": null,
+        "moduleTitle": "Section 119",
+        "text": "e \nnumber of states exponentiates as we go to the DFA, this observation is good \nnews and explains why the method of designing an NFA for keywords and then \nconstructing a DFA from it is  used frequently. The rules for constructing the \nset of DFA states is as follows. \na)  If o is the start state of the NFA, then {go} is one of the states of the \nDFA. \nb)  Suppose p is one of the NFA states, and it is reached from the start state \nalong a path whose symbols are ;@3 -  - am. Then one of the DFA states \nis the set of NFA states consisting of: \n1.  qo- \n2.  p. \n3.  Every other state of the NFA that is reachable from go by following \na path whose labels are a suffix of ajaz2 -  - - am, that is, any sequence \nof symbols of the form ajaj41 -+ am. \nNote that in general, there will be one DFA state for each NFA state p. However, \nin step (b), two states may actually yield the same set of NFA st"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_120",
+        "chunkIndex": 120,
+        "moduleNumber": null,
+        "moduleTitle": "Section 120",
+        "text": "mbols of the form ajaj41 -+ am. \nNote that in general, there will be one DFA state for each NFA state p. However, \nin step (b), two states may actually yield the same set of NFA states, and thus \nbecome one state of the DFA. For example, if two of the keywords begin with \nthe same letter, say a, then the two NFA states that are reached from gg by an"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_121",
+        "chunkIndex": 121,
+        "moduleNumber": null,
+        "moduleTitle": "Section 121",
+        "text": "2.4. AN APPLICATION: TEXT SEARCH 71 \narc labeled a will yield the same set of NFA states and thus get merged in the \nDFA. \nFigure 2.17: Conversion of the NFA from Fig. 2.16 to a DFA \nExample 2.15: The construction of a DFA from the NFA of Fig. 2.16 is shown \nin Fig. 2.17. Each of the states of the DFA is located in the same position as \nthe state p from which it is derived using rule (b) above. For example, consider \nthe state 135, which is our shorthand for {1,3,5}. This state was constructed \nfrom state 3.  It includes the start state, 1, because every set of the DFA states \ndoes. It also includes state 5 because that state is  reached from state 1 by a \nsuffix, e, of the string we that reaches state 3 in Fig. 2.16. \nThe transitions for each of the DFA states may be calculated according to \nthe subset construction. However, the rule is simple. From any set of states that \nincludes the"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_122",
+        "chunkIndex": 122,
+        "moduleNumber": null,
+        "moduleTitle": "Section 122",
+        "text": ". 2.16. \nThe transitions for each of the DFA states may be calculated according to \nthe subset construction. However, the rule is simple. From any set of states that \nincludes the start state go and some other states {p1,p2,...,pn}, determine, for \neach symbol z, where the p;’s go in the NFA, and let this DFA state have a \ntransition labeled z to the DFA state consisting of go and all the targets of the"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_123",
+        "chunkIndex": 123,
+        "moduleNumber": null,
+        "moduleTitle": "Section 123",
+        "text": "72 CHAPTER 2.  FINITE AUTOMATA \npi’s on symbol z.  On all symbols z such that there are no transitions out of \nany of the p;’s on symbol z, let this DFA state have a transition on z to that \nstate of the DFA consisting of go and all states that are reached from gq in the \nNFA following an arc labeled z. \nFor instance, consider state 135 of Fig. 2.17. The NFA of Fig. 2.16 has \ntransitions on symbol b from states 3 and 5 to states 4 and 6,  respectively. \nTherefore, on symbol b, 135 goes to 146. On symbol e, there are no transitions \nof the NFA out of 3 or 5, but there is a transition from 1 to 5.  Thus, in the \nDFA, 135 goes to 15 on input e.  Similarly, on input w, 135 goes to 12. \nOn every other symbol z, there arc no transitions out or 3 or 5, and state 1 \ngoes only to itself. Thus, there are transitions from 135 to 1 on every symbol \nin ¥ other than b, e, and w.  We usc the notation £"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_124",
+        "chunkIndex": 124,
+        "moduleNumber": null,
+        "moduleTitle": "Section 124",
+        "text": "e arc no transitions out or 3 or 5, and state 1 \ngoes only to itself. Thus, there are transitions from 135 to 1 on every symbol \nin ¥ other than b, e, and w.  We usc the notation £ — b — e — w to represent \nthis set, and use similar representations of other sets in which a few symbols \nare removed from £. O \n2.4.4 Exercises for Section 2.4 \nExercise 2.4.1: Design NFA’s to recognize the following sets of strings. \n* a)  abc, abd, and aacd. Assume the alphabet is {a,b,¢,d}. \nb)  0101, 101, and 011. \n¢)  ab, b, and ca. Assume the alphabet is {a,b,c}. \nExercise 2.4.2: Convert each of your NFA’s from Exercise 2.4.1 to DFA’s. \n2.5 Finite Automata With Epsilon-Transitions \nWe shall now introduce another extension of the finite automaton. The new \n“feature” is  that we allow a transition on €,  the empty string. In effect, an \nNFA is allowed to make a transition spontaneously, without receiving"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_125",
+        "chunkIndex": 125,
+        "moduleNumber": null,
+        "moduleTitle": "Section 125",
+        "text": "he finite automaton. The new \n“feature” is  that we allow a transition on €,  the empty string. In effect, an \nNFA is allowed to make a transition spontaneously, without receiving an input \nsymbol. Like the nondeterminism added in Section 2.3, this new capability does \nnot expand the class of languages that can be accepted by finite automata, but it \ndoes give us some added “programming convenience.” We shall also see, when \nwe take up regular expressions in Section 3.1, how NFA’s with e-transitions, \nwhich we call  ¢-NFA'’s, are closely related to regular expressions and useful \nin proving the cquivalence between the classes of languages accepted by finite \nautomata and by regular expressions. \n2.5.1 Uses of e-Transitions \n‘We shall begin with an informal treatment of e-NFA's, using transition diagrams \nwith € allowed as a label. In the examples to follow, think of the automaton \nas acc"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_126",
+        "chunkIndex": 126,
+        "moduleNumber": null,
+        "moduleTitle": "Section 126",
+        "text": "-Transitions \n‘We shall begin with an informal treatment of e-NFA's, using transition diagrams \nwith € allowed as a label. In the examples to follow, think of the automaton \nas accepting those sequences of labels along paths from the start state to an \naccepting state. However, each € along a path is  “invisible”; i.e., it contributes \nnothing to the string along the path."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_127",
+        "chunkIndex": 127,
+        "moduleNumber": null,
+        "moduleTitle": "Section 127",
+        "text": "2.5. FINITE AUTOMATA WITH EPSILON-TRANSITIONS 73 \nExample 2.16: In Fig. 2.18 is an e-NFA that accepts decimal numbers con- \nsisting of: \n1.  An optional + or — sign, \n2.  A string of digits, \n3.  A decimal point, and \n4.  Another string of digits. Either this string of digits, or the string (2) can \nbe empty, but at least one of the two strings of digits must be nonempty. \n0,1,..9 0,1,...9 \nFigure 2.18: An e-NFA accepting decimal numbers \nOf particular interest is the transition from g to g, on any of ¢,  +, or —. \nThus, state q; represents the situation in which we have seen the sign if there \nis one, and perhaps some digits, but not the decimal point. State g, represents \nthe situation where we have just seen the decimal point, and may or may not \nhave seen prior digits. In g4 we have definitely seen at least one digit, but \nnot the decimal point. Thus, the interpretation of g3  is  th"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_128",
+        "chunkIndex": 128,
+        "moduleNumber": null,
+        "moduleTitle": "Section 128",
+        "text": "the decimal point, and may or may not \nhave seen prior digits. In g4 we have definitely seen at least one digit, but \nnot the decimal point. Thus, the interpretation of g3  is  that we have seen a \ndecimal point and at least one digit, either before or after the decimal point. \n‘We may stay in g3 reading whatever digits there are, and also have the option \nof “guessing” the string of digits is complete and going spontaneously to gs, the \naccepting state. O \nExample 2.17: The strategy we outlined in  Example 2.14 for building an \nNFA that recognizes a set of keywords can be simplified further if we allow \ne-transitions. For instance, the NFA recognizing the keywords web and ebay, \nwhich we saw in Fig. 2.16, can also be implemented with e-transitions as in \nFig. 2.19. In general, we construct a complete sequence of states for each \nkeyword, as if it were the only word the automaton needed"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_129",
+        "chunkIndex": 129,
+        "moduleNumber": null,
+        "moduleTitle": "Section 129",
+        "text": "also be implemented with e-transitions as in \nFig. 2.19. In general, we construct a complete sequence of states for each \nkeyword, as if it were the only word the automaton needed to recognize. Then, \nwe add a new start state (state 9 in Fig. 2.19), with e-transitions to the start- \nstates of the automata for each of the keywords. O"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_130",
+        "chunkIndex": 130,
+        "moduleNumber": null,
+        "moduleTitle": "Section 130",
+        "text": "74 CHAPTER 2.  FINITE AUTOMATA \nFigure 2.19: Using e-transitions to help recognize keywords \n2.5.2 The Formal Notation for an e-NFA \n‘We may represent an e-NFA exactly as we do an NFA, with one exception: the \ntransition function must include information about transitions on €.  Formally, \nwe represent an e-NFA A by A = (Q,X,6, g0, F), where all components have \ntheir same interpretation as for an NFA, except that § is now a function that \ntakes as arguments: \n1.  A state in Q, and \n2.  A member of £ U {e}, that is, either an input symbol, or the symbol e. \n‘We require that ¢, the symbol for the empty string, cannot be a member \nof the alphabet I, so no confusion results. \nExample 2.18: The ¢-NFA of Fig. 2.18 is represented formally as \nE=({g.a,---,5}: {+,=0,1,...,9}, 6,00, {g5}) \nwhere 6 is defined by the transition table in Fig. 2.20. O \nle |+=1. 101,...,9 \n%  éq-} {a} |0 0 \n@ [} {e2}"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_131",
+        "chunkIndex": 131,
+        "moduleNumber": null,
+        "moduleTitle": "Section 131",
+        "text": "s represented formally as \nE=({g.a,---,5}: {+,=0,1,...,9}, 6,00, {g5}) \nwhere 6 is defined by the transition table in Fig. 2.20. O \nle |+=1. 101,...,9 \n%  éq-} {a} |0 0 \n@ [} {e2} | {a1, 04} \ne |0 0 0 {as} \ns || {as} |0 0  | {e} \n] [ {as} | 0 \ngs | 0 ] [ 0 \nFigure 2.20: Transition table for Fig. 2.18"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_132",
+        "chunkIndex": 132,
+        "moduleNumber": null,
+        "moduleTitle": "Section 132",
+        "text": "2.5. FINITE AUTOMATA WITH EPSILON-TRANSITIONS 7% \n2.5.3 Epsilon-Closures \n‘We shall proceed to give formal definitions of an extended transition function for \ne-NFA'’s, which leads to the definition of acceptance of strings and languages by \nthese automata, and eventually lets us explain why e-NFA’s can be simulated by \nDFA’s. However, we first need to learn a central definition, called the e-closure \nof a state. Informally, we e-close a state g by following all transitions out of \nq that are labeled ¢.  However, when we get to other states by following €,  we \nfollow the e-transitions out of those states, and so on, eventually finding every \nstate that can be reached from ¢ along any path whose arcs are all labeled e. \nFormally, we define the e-closure ECLOSE(g) recursively, as follows: \nBASIS: State g i8 in ECLOSE(g). \nINDUCTION: If state p is in ECLOSE(g), and there is a transition fr"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_133",
+        "chunkIndex": 133,
+        "moduleNumber": null,
+        "moduleTitle": "Section 133",
+        "text": "beled e. \nFormally, we define the e-closure ECLOSE(g) recursively, as follows: \nBASIS: State g i8 in ECLOSE(g). \nINDUCTION: If state p is in ECLOSE(g), and there is a transition from state p \nto state r labeled ¢, then r is in ECLOSE(g). More precisely, if § is the transition \nfunction of the e-NFA involved, and p is  in ECLOSE(g), then ECLOSE(g) also \ncontains all the states in §(p, €). \nExample 2.19: For the automaton of Fig. 2.18, cach state is its own e-closure, \nwith two exceptions: ECLOSE(go) = {go,¢1} and ECLOSE(gs) = {gs,¢5}. The \nreason is that there arc only two e-transitions, one that adds g;  to ECLOSE(qo) \nand the other that adds gs to ECLOSE(g3). \nA more complex example is given in Fig. 2.21. For this collection of states, \nwhich may be part of some e-NFA, we can conclude that \nECLOSE(1) = {1,2,3,4,6} \nEach of these states can be reached from state 1 along a path exclusivel"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_134",
+        "chunkIndex": 134,
+        "moduleNumber": null,
+        "moduleTitle": "Section 134",
+        "text": "this collection of states, \nwhich may be part of some e-NFA, we can conclude that \nECLOSE(1) = {1,2,3,4,6} \nEach of these states can be reached from state 1 along a path exclusively labeled \ne.  For example, state 6 is reached by the path 1 —+ 2 — 3 — 6.  Statc 7 is not \nin ECLOSE(1), since although it  is reachable from state 1, the path must use \nthe arc 4 — 5 that is not labeled €.  The fact that state 6 is also reached from \nstate 1 along a path 1 — 4 — 5 — 6 that has non-e transitions is unimportant. \nThe existence of one path with all  labels ¢ is  sufficient to show state 6 is  in \nECLOSE(1). O \nFigure 2.21: Some states and transitions"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_135",
+        "chunkIndex": 135,
+        "moduleNumber": null,
+        "moduleTitle": "Section 135",
+        "text": "76 CHAPTER 2.  FINITE AUTOMATA \n2.5.4 Extended Transitions and Languages for e-NFA’s \n‘The e-closure allows us to explain easily what the transitions of an e-NFA look \nlike when given a sequence of (non-¢) inputs. From there, we can define what \nit means for an e-NFA to accept its input. N \nSuppose that E = (Q, T, 8, go, F) is an e-NFA. We first define 4, the extended \ntransition function, to reflect what happens on a sequence of inputs. The intent \nis that 0(q, w) is the set of states that can be reached along a path whose labels, \nwhen concatenated, form the string w.  As always, €’s along this path do not \ncontribute to w. The appropriate recursive definition of ¢ is: \nBASIS: §(g,¢) = ECLOSE(g). That is, if the label of the path is ¢, then we can \nfollow only e-labeled arcs extending from state g¢; that is exactly what ECLOSE \ndoes. \nINDUCTION: Suppose w is of the form za, where a is"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_136",
+        "chunkIndex": 136,
+        "moduleNumber": null,
+        "moduleTitle": "Section 136",
+        "text": "the label of the path is ¢, then we can \nfollow only e-labeled arcs extending from state g¢; that is exactly what ECLOSE \ndoes. \nINDUCTION: Suppose w is of the form za, where a is the last symbol of w. \nNote that a is 2 member of Z; it cannot be ¢, which is not in T. We compute \n4(q,w) as follows: \n1.  Let {p1,p2,-..,px} be 8(¢,z). That is, the py’s are all and only the states \nthat we can reach from ¢ following a path labeled z. This path may end \nwith one or more transitions labeled €, and may have other e-transitions, \nas well. \n2.  Let Uf=, 8(p;, a) be the set {r1,72,...,7m}. That is, follow all transitions \nlabeled a from states we can reach from ¢ along paths labeled z.  The \nr;'s are some of the states we can reach from g along paths labeled w. \nThe additional states we can reach are found from the r;’s by following \ne-labeled arcs in step (3), below. \n3.  Then §(g,w) =  Uj=, ECLO"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_137",
+        "chunkIndex": 137,
+        "moduleNumber": null,
+        "moduleTitle": "Section 137",
+        "text": "e can reach from g along paths labeled w. \nThe additional states we can reach are found from the r;’s by following \ne-labeled arcs in step (3), below. \n3.  Then §(g,w) =  Uj=, ECLOSE(r;). This additional closure step includes \nall the paths from q labeled w, by considering the possibility that there \nare additional e-labeled arcs that we can follow after making a transition \non the final “real” symbol, a. \nExample 2.20: Let us compute 5(qo,5.6) for the e-NFA of Fig. 2.18. A \nsummary of the steps needed are as follows: \n* 8(q0:€) = ECLOSE(%0) = {a0,01}- \no Compute 5(q0,5) as follows: \n1.  First compute the transitions on input 5 from the states go and @ \nthat we obtained in the calculation of 6(go,€), above. That is, we \ncompute 8(go,5) U 8(¢1,5) = {q1, ¢4} \n2.  Next, e-close the members of the set computed in step (1). We get \nECLOSE(q1) U ECLOSE(qs) = {g1} U {aa} = {@1,94}. That set is"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_138",
+        "chunkIndex": 138,
+        "moduleNumber": null,
+        "moduleTitle": "Section 138",
+        "text": "t is, we \ncompute 8(go,5) U 8(¢1,5) = {q1, ¢4} \n2.  Next, e-close the members of the set computed in step (1). We get \nECLOSE(q1) U ECLOSE(qs) = {g1} U {aa} = {@1,94}. That set is \n5(40,5)‘ ‘This two-step pattern repeats for the next two symbols."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_139",
+        "chunkIndex": 139,
+        "moduleNumber": null,
+        "moduleTitle": "Section 139",
+        "text": "2.5. FINITE AUTOMATA WITH EPSILON-TRANSITIONS 77 \ns  Compute 3(qo,5.) as follows: \n1.  First compute &(q1, -) Ud(gs, ) = {22} U {93} = {a2,0s}. \n2.  Then compute \n(g0, 5.) = ECLOSE(g2) U ECLOSE(g3) = {¢2} U {43, 85} = {42, 93,05} \no Compute 5(q0,5.s) as follows: \n1.  First compute &(g2,6) U 6(g3,6) U 8(gs5,6) = {gs} U {;s} U B = \n{as}- \n2.  Then compute §(go, 5.6) = ECLOSE(gs) = {¢3,q5}- \no \nNow, we can define the language of an e-NFA E = (Q, I, 6,40, F) in the \nexpected way: L(E) = {w |  8(go,w) N F # 0}.  That is,  the language of E is \nthe set of strings w  that take the start state to at least one accepting state. For \ninstance, we saw in Example 2.20 that &(qo,5.6) contains the accepting state \ng5, 50 the string 5.6 is in the language of that e-NFA. \n2.5.5 Eliminating e-Transitions \nGiven any ¢-NFA E, we can find a DFA D that accepts the same language as E. \nThe construction we use"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_140",
+        "chunkIndex": 140,
+        "moduleNumber": null,
+        "moduleTitle": "Section 140",
+        "text": "string 5.6 is in the language of that e-NFA. \n2.5.5 Eliminating e-Transitions \nGiven any ¢-NFA E, we can find a DFA D that accepts the same language as E. \nThe construction we use is very close to the subsct construction, as the states of \nD are subsets of the states of E. The only difference is that we must incorporate \ne-transitions of £, which we do through the mechanism of the e-closure. \nLet E = (Qg, Z,dr, q, Fg). Then the equivalent DFA \nD =(Qp,%.6p,9D, Fp) \nis defined as follows: \n1.  Qp is  the set of subsets of Q. More precisely, we shall find that all \naccessible states of D are e-closed subsets of Qg, that is,  sets S C Qx \nsuch that S = ECLOSE(S). Put another way, the e-closed sets of states S \nare those such that any e-transition out of one of the states in S leads to \na state that is also in S. Note that @ is an e-closed set. \n2.  gp = ECLOSE(gy); that is,  we get the start"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_141",
+        "chunkIndex": 141,
+        "moduleNumber": null,
+        "moduleTitle": "Section 141",
+        "text": "those such that any e-transition out of one of the states in S leads to \na state that is also in S. Note that @ is an e-closed set. \n2.  gp = ECLOSE(gy); that is,  we get the start state of D by closing the set \nconsisting of only the start state of E.  Note that this rule differs from \nthe original subset construction, where the start state of the constructed \nautomaton was just the set containing the start state of the given NFA. \n3.  Fp is those sets of states that contain at least one accepting state of E. \nThat is,  Fp = {S | Sisin Qp and SN Fg # 0}. \n4.  8p(S,a) is computed, for all a in T and sets S in Qp by:"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_142",
+        "chunkIndex": 142,
+        "moduleNumber": null,
+        "moduleTitle": "Section 142",
+        "text": "78 CHAPTER 2.  FINITE AUTOMATA \n(a)  Let S ={p1,p2,..., P4} \n(b)  Compute UL, 6&(pi, a); let this set be {ry,72,...,rm}. \n(¢)  Then 6p(S,a) =  Uj, ECLOSE(ry). \nExample 2.21: Let us eliminate e-transitions from the e-NFA of Fig. 2.18, \nwhich we shall call E in what follows. From E, we construct an DFA D, which \nis shown in Fig. 2.22. However, to avoid clutter, we omitted from Fig. 2.22 the \ndead state @ and all transitions to the dead state. You should imagine that for \neach state shown in Fig. 2.22 there are additional transitions from any state to \n@ on any input symbols for which a transition is not indicated. Also, the state \n0 has transitions to itself on all input symbols. \n0,1,...9 \n0,1,..9 \n01,..9 \nFigure 2.22: The DFA D that eliminates e-transitions from Fig. 2.18 \nSince the start state of E  is go, the start state of D is ECLOSE(go), which \nis  {go,@1}. Our first job is to find"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_143",
+        "chunkIndex": 143,
+        "moduleNumber": null,
+        "moduleTitle": "Section 143",
+        "text": "e 2.22: The DFA D that eliminates e-transitions from Fig. 2.18 \nSince the start state of E  is go, the start state of D is ECLOSE(go), which \nis  {go,@1}. Our first job is to find the successors of go and g,  on the various \nsymbols in ¥; note that these symbols are the plus and minus signs, the dot, \nand the digits 0 through 9.  On + and —, g; goes nowhere in Fig. 2.18, while \ngo goes to g1. Thus, to compute 6p({go, @1}, +) we start with {g:} and e-close \nit.  Since there are no e-transitions out of g1, we have 6p({g0, a1 },+) = {1} \nSimilarly, p({go,a1},—) = {@}. These two transitions are shown by one arc \nin Fig. 2.22. \nNext, we need to compute §p({go,q1}, -).  Since go goes nowhere on the \ndot, and q;  goes to ¢ in Fig. 2.18, we must e-close {g2}. As there are no \ne-transitions out of g, this state is its own closure, s0 ép({g0, 1}, -) = {2} \nFinally, we must compute dp({go,1},0), as"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_144",
+        "chunkIndex": 144,
+        "moduleNumber": null,
+        "moduleTitle": "Section 144",
+        "text": "to ¢ in Fig. 2.18, we must e-close {g2}. As there are no \ne-transitions out of g, this state is its own closure, s0 ép({g0, 1}, -) = {2} \nFinally, we must compute dp({go,1},0), as an example of the transitions \nfrom {go, 7 } on all the digits. We find that go goes nowhere on the digits, but \nq1  gocs to both ¢;  and g4.  Since neither of those states have e-transitions out, \nwe conclude 6p({g0,91},0) = {q1,94}, and likewise for the other digits."
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_145",
+        "chunkIndex": 145,
+        "moduleNumber": null,
+        "moduleTitle": "Section 145",
+        "text": "2.5. FINITE AUTOMATA WITH EPSILON-TRANSITIONS 79 \nWe have now explained the arcs out of {go,q1} in  Fig. 2.22. The other \ntransitions are computed similarly, and we leave them for you to check. Since \ngs is the only accepting state of E, the accepting states of D are those accessible \nstates that contain gs. We see these two sets {g3, g5} and {g2,¢3,qs} indicated \nby double circles in Fig. 2.22. O \nTheorem 2.22: A language L is accepted by some ¢-NFA if and only if L is \naccepted by some DFA. \nPROOF: (If)  This direction is easy. Suppose L = L(D) for some DFA. Turn \nD into an e-DFA E by adding transitions 6(g,e) = @ for all  states g of D. \nTechnically, we must also convert the transitions of D on input symbols, e.g., \n0p(g,a) = p into an NFA-transition to the set containing only p,  that is \n6e(g,a) = {p}. Thus, the transitions of E and D are the same, but E ex- \nplicitly states that th"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_146",
+        "chunkIndex": 146,
+        "moduleNumber": null,
+        "moduleTitle": "Section 146",
+        "text": ", e.g., \n0p(g,a) = p into an NFA-transition to the set containing only p,  that is \n6e(g,a) = {p}. Thus, the transitions of E and D are the same, but E ex- \nplicitly states that there are no transitions out of any state on e. \n(Only-if) \nLet \nE \n= \n(Qg, \n3,0z, \n9, \nFg) \nbe \nan \neNFA. \nApply \nthe \nmodified \nsubset \nconstruction \ndescribed \nabove \nto \nproduce \nthe \nDFA \nD = (Qp,%,4p,90,Fp) \n‘We need to show that L(D) = L(E), and we do so by showing that the extended \nt:ransition functions of E and D are the same. Formally, we show dg(go,w) = \nép(gp,w) by induction on the length of w. \nBASIS: If [w|  = 0, then w = &.  We know dg(go,€) = ECLOSE(go). We also \nknow that ¢p = ECLOSE(qo), because that is how the start state of D is defined. \nFinally, for a DFA, we know that d(p,€) = p for any state p, so in particular, \n8p(qp,€) = ECLOSE(go). We have thus proved that 6z(qo, €) = dp(ap,€)- \nINDUC"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_147",
+        "chunkIndex": 147,
+        "moduleNumber": null,
+        "moduleTitle": "Section 147",
+        "text": "state of D is defined. \nFinally, for a DFA, we know that d(p,€) = p for any state p, so in particular, \n8p(qp,€) = ECLOSE(go). We have thus proved that 6z(qo, €) = dp(ap,€)- \nINDUCTION: Suppose w = za, where @ is the final symbol of w, and assume \nthat the statement holds for z.  That is, dg(go, =) = dp(gp,). Let both these \nsets of states be {p1,p2,...,Pc}. \nBy the definition of & for e-NFA’s, we compute dz(go, w) by: \n1.  Let {r1,72,...,7m} be Ut 65(pira). \n2.  Then 8g(go, w) =  U], ECLOSE(r;). \nIf we examine the construction of DFA D in the modificd subset construction \nabove, we see that 6p({p1,p2,...,Px},a) is constructed by the same two steps \n(1) and (2) above. Thus, 8p(gp,w), which is 6p({py,p2,-- .,  pi},a) is the same \nsetas sa(qq,w)A ‘We have now proved that 55((10,10) = dp(gp,w) and completed \nthe inductive part. O"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_148",
+        "chunkIndex": 148,
+        "moduleNumber": null,
+        "moduleTitle": "Section 148",
+        "text": "i},a) is the same \nsetas sa(qq,w)A ‘We have now proved that 55((10,10) = dp(gp,w) and completed \nthe inductive part. O"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_149",
+        "chunkIndex": 149,
+        "moduleNumber": null,
+        "moduleTitle": "Section 149",
+        "text": "80 CHAPTER 2.  FINITE AUTOMATA \n2.5.6 Exercises for Section 2.5 \n* Exercise 2.5.1: Consider the following e-NFA. \nle la  |b  |e \n—=p(|[0 [{p}[{a}[{r} \na|   {p}|{a}|{r} |0 \nwif{g} [{r}  |0  | {n} \na)  Compute the e-closure of each state. \nb)  Give all the strings of length three or less accepted by the automaton. \nc)  Convert the automaton to a DFA. \nExercise 2.5.2: Repecat Exercise 2.5.1 for the following e-NFA: \nle la  b  |e \n—p[{er} ][0 T{a}[{r} \na0 {p} | {r} | {p.q} \n| 0 [} [] (] \nExercise 2.5.3: Design e-NFA’s for the following languages. Try to use e- \ntransitions to simplify your design. \na) The set of strings consisting of zero or more a’s followed by zero or more \nb's, followed by zero or more ¢’s. \n1  b) The set of strings that consist of either 01 repeated one or more times or \n010 repeated one or more times. \n!  ¢)  The set of strings of 0’s and 1's such that at least one of t"
+      },
+      {
+        "id": "doc_1795236242894_be3uf_chunk_150",
+        "chunkIndex": 150,
+        "moduleNumber": null,
+        "moduleTitle": "Section 150",
+        "text": "b) The set of strings that consist of either 01 repeated one or more times or \n010 repeated one or more times. \n!  ¢)  The set of strings of 0’s and 1's such that at least one of the last ten \npositions is a 1."
+      }
+    ]
+  }
+]
