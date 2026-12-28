@@ -22,3 +22,7 @@ dist/
 # Graphify local cache/state (keep graph.json, graph.html, GRAPH_REPORT.md, manifest.json)
 graphify-out/cache/
 graphify-out/.graphify_*
+
+# Personal vault data: original paper/textbook PDFs and automatic backups stay on this computer
+data/pdfs/
+data/custom_documents.backup-*.json
