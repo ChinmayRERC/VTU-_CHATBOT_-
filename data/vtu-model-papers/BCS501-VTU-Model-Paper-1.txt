@@ -1,0 +1,33 @@
+VTU Model Question Paper-1 with effect from 2022 (CBCS Scheme)
+Source: https://vtu.ac.in/pdf/QP/BCS5011.pdf
+BCS501 Software Engineering and Project Management
+Module - 1
+Q.1 a. Define process and explain generic process framework for software engineering. 10 L1 CO1
+b. Explain the different attributes are encountered in the vast majority of WebApps. 10 L2 CO1
+OR
+Q.2 a. Compare and contrast Waterfall model and spiral model. 10 L1 CO1
+b. Discuss the David Hooker's seven principles of software engineering practice. 10 L2 CO1
+Module - 2
+Q.3 a. With an example, describe the Class-Responsibility-Collaborator (CRC) modeling. 10 L1 CO2
+b. Explain three types of QFD with examples. 10 L2 CO2
+OR
+Q.4 a. Explain scenario based model with example. 10 L2 CO2
+b. How can you develop an effective use case? Develop a UML use case diagram for home security function. 10 L1 CO2
+Module - 3
+Q.5 a. Elucidate the concepts of extreme programming (XP) with its functional diagram. 10 L2 CO3
+b. Elucidate SCRUM process with a neat diagram. 10 L1 CO3
+OR
+Q.6 a. What is Agility? Explain Agility with the cost of change with diagram. Explain the principles of Agile software development. 10 L1 CO3
+b. Explain Safe Home Security functions for Flow Oriented Modeling and Behavioral Modeling. 10 L1 CO3
+Module - 4
+Q.7 a. Explain the procedure of setting objectives for successful completion of software project. 10 L2 CO4
+b. With example explain different categories of Software Projects. 10 L2 CO4
+OR
+Q.8 a. Elucidate the concepts in activity planning in software project management. 10 L1 CO4
+b. Explain the Risk Evaluation with example. 10 L3 CO4
+Module - 5
+Q.9 a. Define software quality and explain place of software quality in project management. 10 L2 CO5
+b. Explain capability process model and CMM key areas. 10 L1 CO5
+OR
+Q.10 a. Explain Quality Management Systems with Principles of BSENISO 9001:2000. 10 L1 CO5
+b. List and explain the techniques to enhance Software Quality and Software Reliability. 10 L3 CO5

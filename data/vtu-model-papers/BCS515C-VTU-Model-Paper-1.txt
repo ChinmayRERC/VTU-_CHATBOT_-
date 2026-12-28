@@ -1,0 +1,33 @@
+VTU Model Question Paper-1 with effect from 2022 (CBCS Scheme)
+Source: https://vtu.ac.in/pdf/QP/BCS515C.pdf
+BCS515C Unix System Programming
+Module - 1
+Q.1 a. With example, explain the following commands: i) man ii) pwd iii) od iv) cal v) date. 10 L1 CO1
+b. With a neat diagram, explain the kernel and shell relationship in UNIX operating system. 10 L2 CO1
+OR
+Q.2 a. Explain the salient features of Unix Operating System. 10 L2 CO1
+b. Differentiate between Internal and External commands in UNIX operating system with example. 10 L2 CO1
+Module - 2
+Q.3 a. Explain ls command with all the options. 10 L2 CO2
+b. Define Wild Cards. Explain various shell wild cards with suitable example. 10 L2 CO2
+OR
+Q.4 a. Explain changing file permissions in relative and absolute manner. 10 L2 CO2
+b. Explain if and while control statements in shell scripts with suitable program. 10 L1 CO2
+Module - 3
+Q.5 a. Explain the following functions with their prototypes and examples: i) mkdir() ii) rmdir() iii) fcntl(). 10 L2 CO3
+b. Discuss the various UNIX system implementation. 10 L2 CO3
+OR
+Q.6 a. With a neat diagram explain how a C program is started and terminated. 10 L2 CO3
+b. Explain getrlimit() and setrlimit() APIs. 10 L2 CO3
+Module - 4
+Q.7 a. Explain the fork and vfork system calls. How does fork differ from vfork? 10 L2 CO4
+b. Write short notes on the following with examples: i) exec() ii) Race conditions. 10 L2 CO4
+OR
+Q.8 a. What are pipes? What are its limitations? Write a program to send data from parent to child over a pipe. 10 L2 CO4
+b. What is a FIFO? With a neat diagram explain client server communication using FIFO. 10 L2 CO4
+Module - 5
+Q.9 a. Define Signal. Explain sigprocmask function with a program. 10 L2 CO5
+b. Explain Daemon characteristics and coding rules. 10 L2 CO5
+OR
+Q.10 a. What is a daemon process? Explain coding rules and error logging. 10 L2 CO5
+b. Explain the following functions: i) system() ii) sleep(). 10 L2 CO5

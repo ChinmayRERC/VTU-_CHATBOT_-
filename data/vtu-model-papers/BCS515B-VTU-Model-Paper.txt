@@ -1,0 +1,33 @@
+VTU Model Question Paper with effect from 2023-24 (CBCS Scheme)
+Source: https://vtu.ac.in/pdf/QP/BCS515B.pdf
+BCS515B Artificial Intelligence
+Module - 1
+Q.1 a. Define Artificial Intelligence. Explain the foundations of AI in detail. 10 L2 CO1
+b. Discuss the PEAS specification of Biometric Authentication System. 10 L3 CO1
+OR
+Q.2 a. Differentiate: fully observable vs partially observable, single agent vs multiagent, deterministic vs stochastic, static vs dynamic. 10 L2 CO1
+b. Give PEAS specification for Automated Taxi Driver. 10 L3 CO1
+Module - 2
+Q.3 a. Explain five components of a well-defined problem. Consider an 8-puzzle problem as an example. 10 L2 CO2
+b. With a neat diagram, explain the state space of the vacuum world with actions Left, Right and Suck. 10 L3 CO2
+OR
+Q.4 a. Apply BFS and DFS search to the given graph. 10 L3 CO2
+b. Explain Depth Limited Search and Iterative Deepening Depth First Search with an example. 10 L2 CO2
+Module - 3
+Q.5 a. For the given graph and heuristic table, find the path from A to G using Greedy Best First search and A* search. 10 L3 CO3
+b. Explain knowledge based agents with algorithm, including TELL and ASK. 10 L2 CO3
+OR
+Q.6 a. Apply A* search to find the solution path from a to z, showing open and closed lists. 10 L3 CO3
+b. Give the characteristics of the Wumpus world and a simple propositional knowledge base, and prove that the Wumpus is in room (1,3). 10 L3 CO3
+Module - 4
+Q.7 a. List the drawbacks of propositional logic. Explain the syntax and semantics of first order logic. 10 L2 CO4
+b. Define Universal and Existential Instantiation with examples. Prove using forward chaining that the American who sold weapons to a hostile nation is a criminal. 10 L3 CO4
+OR
+Q.8 a. Explain assertions and queries in first order logic, the kinship domain, and numbers, sets and lists. 10 L2 CO4
+b. Illustrate the seven steps of the knowledge engineering process using the digital circuit example. 10 L2 CO4
+Module - 5
+Q.9 a. Explain the backward chaining algorithm with an example. 10 L2 CO5
+b. Define classical planning. Explain with the blocks world example. 10 L2 CO5
+OR
+Q.10 a. Write quantifiers for the given statements and explain resolution in first order logic with its procedure. 10 L2 CO5
+b. Explain the two approaches to searching for a plan in detail. 10 L2 CO5

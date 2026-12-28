@@ -1,0 +1,125 @@
+{
+  "note": "Official VTU model papers (vtu.ac.in) and past VTU papers listed on vtucircle.com. The Exam Predictor downloads the ones your vault is missing.",
+  "papers": [
+    {
+      "code": "BCS501",
+      "session": "VTU Model Paper 1",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS5011.pdf"
+    },
+    {
+      "code": "BCS501",
+      "session": "VTU Model Paper 2",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS501.pdf"
+    },
+    {
+      "code": "BCS502",
+      "session": "VTU Model Paper 1",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS502.pdf"
+    },
+    {
+      "code": "BCS502",
+      "session": "VTU Model Paper 2",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS5022.pdf"
+    },
+    {
+      "code": "BCS503",
+      "session": "VTU Model Paper 1",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS503.pdf"
+    },
+    {
+      "code": "BCS503",
+      "session": "VTU Model Paper 2",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS5033.pdf"
+    },
+    {
+      "code": "BCS508",
+      "session": "VTU Model Papers",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS508.pdf"
+    },
+    {
+      "code": "BCS515B",
+      "session": "VTU Model Paper",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS515B.pdf"
+    },
+    {
+      "code": "BCS515C",
+      "session": "VTU Model Papers",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS515C.pdf"
+    },
+    {
+      "code": "BCS515D",
+      "session": "VTU Model Paper",
+      "kind": "model",
+      "url": "https://vtu.ac.in/pdf/QP/BCS515D.pdf"
+    },
+    {
+      "code": "BCS501",
+      "session": "Dec 2024/Jan 2025",
+      "url": "https://drive.google.com/file/d/1v-QoiImppfqs9KKbOWBiNVZlrTnbCGWq/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BCS501",
+      "session": "Jun/Jul 2025",
+      "url": "https://drive.google.com/file/d/19a6Ie1zKJ1B4evMw3RPYMmUsn_7AiCph/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BCS501",
+      "session": "Dec 2025/Jan 2026",
+      "url": "https://drive.google.com/file/d/1lgPx-7gS3pMxEcb_7FBzXtjG4E7cIXPE/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BCS515B",
+      "session": "Dec 2024/Jan 2025",
+      "url": "https://drive.google.com/file/d/1Eq_jAlta-f7MeZWG-siXW35K7cFmkI9p/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BCS515B",
+      "session": "Jun/Jul 2025",
+      "url": "https://drive.google.com/file/d/10SHRXdrjLsSXJzwR1AFpJyllEXRQZMZ1/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BCS515C",
+      "session": "Dec 2024/Jan 2025",
+      "url": "https://drive.google.com/file/d/1_rnbSQPeyrgT4Od-R1eMw0DNzACk9bYW/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BCS515C",
+      "session": "Jun/Jul 2025",
+      "url": "https://drive.google.com/file/d/1cKiFHm9MX94UbWm5Br8ITQwA_7cobdAK/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BAI515A",
+      "session": "Dec 2024/Jan 2025",
+      "url": "https://drive.google.com/file/d/1AuM4Iu6JQEZg_OFVastX88a30OOeFk3J/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BAI515A",
+      "session": "Jun/Jul 2025",
+      "url": "https://drive.google.com/file/d/1uQobYXnUipvy64uRGxnu5MckTndwzJQN/view",
+      "kind": "exam"
+    },
+    {
+      "code": "BAI515A",
+      "session": "Dec 2025/Jan 2026",
+      "url": "https://drive.google.com/file/d/1DW8WK3rq7VFQe15BxwP9Lu_RiSuwHFWr/view",
+      "kind": "exam"
+    }
+  ]
+}
