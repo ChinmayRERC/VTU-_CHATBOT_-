@@ -1,0 +1,43 @@
+VTU Model Question Paper-2 with effect from 2022 (CBCS Scheme)
+Source: https://vtu.ac.in/pdf/QP/BCS501.pdf
+BCS501 Software Engineering and Project Management
+Module - 1
+Q.1 a. Define Software Engineering and explain practices involved in software Engineering. 7 L2 CO1
+b. Demonstrate V-Model with a neat, labelled diagram. 8 L2 CO1
+c. Explain new Software Challenges and Software Myths. 5 L2 CO1
+OR
+Q.2 a. With a neat diagram explain Incremental Process Models. 7 L2 CO1
+b. Briefly explain the Spiral Model with neat diagrams. 8 L2 CO1
+c. Explain unique nature of Web Apps. 5 L2 CO1
+Module - 2
+Q.3 a. Explain Negotiating requirements and Validating requirements. 8 L3 CO2
+b. Explain key steps involved in establishing the foundational groundwork for a successful software engineering project. 7 L2 CO2
+c. Provide a brief overview of the key tasks involved in requirement engineering. 5 L2 CO2
+OR
+Q.4 a. Demonstrate access camera surveillance via Internet - display camera views function with a neat activity diagram. 8 L3 CO2
+b. Explain key steps involved in building a requirement model, and how do they contribute to the software development process? 7 L2 CO2
+c. Demonstrate class-based modelling and identify the analysis classes. 5 L2 CO2
+Module - 3
+Q.5 a. Explain Agile Process and its principles. 8 L2 CO3
+b. Demonstrate Extreme Programming Process with a neat, labelled diagram. 8 L3 CO3
+c. Write short notes on tool set for Agile Process. 4 L2 CO3
+OR
+Q.6 a. Explain the principles that guide each framework activity in the software engineering process. 8 L2 CO3
+b. Describe software engineering knowledge and its core principles. 8 L2 CO3
+c. Write short notes on other Agile software process. 4 L2 CO3
+Module - 4
+Q.7 a. Describe Project Management life cycle. 7 L2 CO4
+b. Demonstrate activities covered by software project management with neat diagram. 8 L3 CO4
+c. Explain various stages of contract management. 5 L2 CO4
+OR
+Q.8 a. Explain project risk evaluation. 7 L2 CO4
+b. Explain cost benefits of evaluation techniques. 8 L3 CO4
+c. Differentiate between Software Projects V/S Other types of projects. 5 L2 CO4
+Module - 5
+Q.9 a. Define Software Quality and explain the place of software quality in project management. 8 L2 CO5
+b. Explain Software Quality Models. 8 L2 CO5
+c. Differentiate between Product and Process Quality Management. 4 L2 CO5
+OR
+Q.10 a. Describe decomposition techniques in software project estimation. 8 L2 CO5
+b. Explain Empirical Estimation model. 7 L2 CO5
+c. Write a short notes on Observations on project estimations. 5 L2 CO5

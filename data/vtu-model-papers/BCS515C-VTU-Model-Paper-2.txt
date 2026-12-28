@@ -1,0 +1,33 @@
+VTU Model Question Paper-2 with effect from 2022 (CBCS Scheme)
+Source: https://vtu.ac.in/pdf/QP/BCS515C.pdf
+BCS515C Unix System Programming
+Module - 1
+Q.1 a. With a neat diagram, explain the kernel and shell relationship in UNIX operating system. 10 L1 CO1
+b. Explain the following commands with example: i) cat ii) printf iii) who. 10 L2 CO1
+OR
+Q.2 a. Explain the salient features of Unix Operating System. 10 L2 CO1
+b. Explain different types of files supported in UNIX. 10 L2 CO1
+Module - 2
+Q.3 a. Explain ls command with all the options. 10 L2 CO2
+b. Define Wild Cards. Explain various shell wild cards with suitable example. 10 L2 CO2
+OR
+Q.4 a. Explain grep command with all its options. 10 L2 CO2
+b. Explain the three standard files in UNIX. 10 L1 CO2
+Module - 3
+Q.5 a. Explain the following functions with their prototypes: i) open() ii) create() iii) read() iv) write() v) close(). 10 L2 CO3
+b. Discuss the various UNIX system implementation. 10 L2 CO3
+OR
+Q.6 a. With a neat diagram explain the memory layout of a C program. 10 L2 CO3
+b. Explain setjmp and longjmp APIs with examples. 10 L2 CO3
+Module - 4
+Q.7 a. Explain the following system calls with examples: i) fork() ii) wait(). 10 L2 CO4
+b. Write short notes on the following with examples: i) Semaphores ii) Message queues. 10 L2 CO4
+OR
+Q.8 a. Explain popen and pclose functions with examples. 10 L2 CO4
+b. What is a FIFO? With a neat diagram explain client server communication using FIFO. 10 L2 CO4
+Module - 5
+Q.9 a. Define Signal. Explain sigaction API with demonstrating program. 10 L2 CO5
+b. Explain Daemon characteristics and coding rules. 10 L2 CO5
+OR
+Q.10 a. Explain sigsetjmp and siglongjmp APIs with example. 10 L2 CO5
+b. What are daemon processes? Explain with a neat diagram the error logging facility for a daemon process. 10 L2 CO5

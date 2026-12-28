@@ -1,3 +1,5 @@
+import { applyOfficialSem5 } from './officialSem5.js';
+
 export const VTU_CSE_2022_SYLLABUS = {
   university: "Visvesvaraya Technological University (VTU), Belagavi",
   stream: "B.E. / B.Tech in Computer Science and Engineering (CSE)",
@@ -2058,6 +2060,9 @@ export const VTU_CSE_2022_SYLLABUS = {
     }
   ]
 };
+
+// Semester 5 modules corrected against the official VTU syllabus PDF
+applyOfficialSem5(VTU_CSE_2022_SYLLABUS);
 
 /**
  * Helper to flatten all subjects across all semesters for quick lookup and RAG indexing.

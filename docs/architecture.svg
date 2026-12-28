@@ -28,7 +28,7 @@
 
   <rect width="1240" height="960" fill="url(#bg)"/>
   <text x="620" y="48" text-anchor="middle" fill="#f1f5f9" font-size="27" font-weight="700">VTU CSE Vault AI — System Architecture</text>
-  <text x="620" y="74" text-anchor="middle" fill="#94a3b8" font-size="13">Everything runs on one machine: browser → local API → local models → local data</text>
+  <text x="620" y="74" text-anchor="middle" fill="#94a3b8" font-size="13">By default everything runs on one machine: browser → local API → local models → local data</text>
 
   <!-- Browser UI -->
   <rect x="50" y="105" width="320" height="176" rx="16" fill="url(#ui)" stroke="#38bdf8" stroke-width="1.6"/>
@@ -38,7 +38,7 @@
   <text x="70" y="184" fill="#e2e8f0" font-size="12">• AI Tutor — streaming chat, citations</text>
   <text x="70" y="204" fill="#e2e8f0" font-size="12">• Syllabus Explorer — semesters 1–8</text>
   <text x="70" y="224" fill="#e2e8f0" font-size="12">• PDF Vault — upload &amp; paste notes</text>
-  <text x="70" y="244" fill="#e2e8f0" font-size="12">• Note Studio — canvas + live BLE ink</text>
+  <text x="70" y="244" fill="#e2e8f0" font-size="12">• Exam Predictor — repeated questions &amp; papers</text>
   <text x="70" y="266" fill="#64748b" font-size="11">127.0.0.1:5173 · localStorage sessions</text>
 
   <!-- Local LLM -->
@@ -61,7 +61,7 @@
   <text x="424" y="455" fill="#e2e8f0" font-size="12">GET  /api/status · /api/syllabus · /api/documents</text>
   <text x="424" y="475" fill="#e2e8f0" font-size="12">POST /api/documents/upload · DELETE /api/documents/:id</text>
   <text x="424" y="495" fill="#e2e8f0" font-size="12">POST /api/rag/search · buildVtuSystemPrompt()</text>
-  <text x="424" y="515" fill="#e2e8f0" font-size="12">GET  /api/huion/stream ..... SSE: ink + device state</text>
+  <text x="424" y="515" fill="#e2e8f0" font-size="12">GET  /api/predict · /api/diagrams ..... exam guide</text>
   <text x="424" y="537" fill="#64748b" font-size="11">express · cors · multer · pdf-parse · no analytics</text>
 
   <!-- RAG engine -->
@@ -83,23 +83,7 @@
   <text x="432" y="722" fill="#e2e8f0" font-size="12">data/embeddings_cache.json — vector cache</text>
   <text x="432" y="742" fill="#e2e8f0" font-size="12">server/vtuSyllabus.js — 8 sems, 35 subjects</text>
   <text x="432" y="762" fill="#e2e8f0" font-size="12">server/vtuStudyGuides.js — 9 exam guides</text>
-  <text x="432" y="790" fill="#64748b" font-size="11">browser localStorage — sessions, notes, URL</text>
-
-  <!-- Native bridge -->
-  <rect x="860" y="640" width="330" height="200" rx="16" fill="url(#hw)" stroke="#fbbf24" stroke-width="1.6"/>
-  <text x="882" y="669" fill="#fcd34d" font-size="16" font-weight="700">📡 Native BLE Bridge</text>
-  <text x="882" y="689" fill="#cbd5e1" font-size="11.5">HuionBridge.mm → CoreBluetooth child process</text>
-  <line x1="882" y1="700" x2="1168" y2="700" stroke="#fbbf24" opacity=".25"/>
-  <text x="882" y="720" fill="#e2e8f0" font-size="12">scan · connect · GATT discovery</text>
-  <text x="882" y="740" fill="#e2e8f0" font-size="12">CD81 handshake · CD95 canvas info</text>
-  <text x="882" y="760" fill="#e2e8f0" font-size="12">JSON-lines stdout → SSE events</text>
-  <text x="882" y="780" fill="#e2e8f0" font-size="12">pressure · x/y · battery · packets</text>
-  <text x="882" y="808" fill="#64748b" font-size="11">experimental ink decoder (opt-in)</text>
-
-  <!-- Huion device -->
-  <rect x="860" y="878" width="330" height="62" rx="14" fill="#2a200c" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="882" y="904" fill="#fbbf24" font-size="14" font-weight="700">✍️ Huion Note X10</text>
-  <text x="882" y="925" fill="#cbd5e1" font-size="11">BLE smart notebook + pressure-sensitive pen</text>
+  <text x="432" y="790" fill="#64748b" font-size="11">browser localStorage — sessions, URL</text>
 
   <!-- Connections -->
   <!-- Browser to API -->
@@ -107,7 +91,7 @@
   <text x="238" y="322" fill="#7dd3fc" font-size="11">POST /api/* · fetch + EventSource</text>
   <!-- API to Browser -->
   <path d="M540 355 C500 300 300 300 270 281" fill="none" stroke="#22d3ee" stroke-width="2" marker-end="url(#arr-cyan)"/>
-  <text x="320" y="300" fill="#7dd3fc" font-size="11">SSE tokens / citations / ink</text>
+  <text x="320" y="300" fill="#7dd3fc" font-size="11">SSE tokens / citations</text>
   <!-- API to LLM -->
   <path d="M840 395 C870 360 870 280 900 250" fill="none" stroke="#c084fc" stroke-width="2.4" marker-end="url(#arr-violet)"/>
   <text x="852" y="318" fill="#d8b4fe" font-size="11">system prompt + messages</text>
@@ -123,24 +107,11 @@
   <!-- RAG to LLM (embeddings) -->
   <path d="M80 640 C40 420 120 230 300 200 C500 165 700 170 870 190" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="6 6" marker-end="url(#arr-green)"/>
   <text x="450" y="185" fill="#6ee7b7" font-size="11">local embedding model for reranking (optional)</text>
-  <!-- API to Native -->
-  <path d="M800 551 C900 580 990 605 1025 640" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-amber)"/>
-  <text x="852" y="592" fill="#fcd34d" font-size="11">JSON commands (stdin)</text>
-  <!-- Native to Huion -->
-  <path d="M1025 840 L1025 878" fill="none" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arr-amber)"/>
-  <text x="1038" y="863" fill="#fcd34d" font-size="11">BLE GATT / ink</text>
-  <!-- Huion to Native -->
-  <path d="M1000 878 L1000 840" fill="none" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arr-amber)"/>
-  <!-- Native to Browser via API -->
-  <path d="M860 690 C780 690 700 660 660 640" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr-amber)"/>
-  <text x="700" y="665" fill="#fcd34d" font-size="11">stroke-point events → SSE → canvas</text>
-
   <!-- Legend -->
   <rect x="50" y="878" width="620" height="62" rx="12" fill="#0c1424" stroke="#1e293b"/>
   <text x="70" y="900" fill="#94a3b8" font-size="11" font-weight="700">LEGEND</text>
   <circle cx="130" cy="920" r="5" fill="#38bdf8"/><text x="142" y="924" fill="#cbd5e1" font-size="11">UI / API</text>
   <circle cx="230" cy="920" r="5" fill="#c084fc"/><text x="242" y="924" fill="#cbd5e1" font-size="11">Local inference</text>
   <circle cx="370" cy="920" r="5" fill="#34d399"/><text x="382" y="924" fill="#cbd5e1" font-size="11">RAG &amp; data</text>
-  <circle cx="490" cy="920" r="5" fill="#fbbf24"/><text x="502" y="924" fill="#cbd5e1" font-size="11">Bluetooth hardware</text>
-  <text x="70" y="945" fill="#475569" font-size="10">No external API calls. No telemetry. Every hop stays on localhost / 127.0.0.1.</text>
+  <text x="70" y="945" fill="#475569" font-size="10">No telemetry. Every hop stays on localhost / 127.0.0.1 unless you turn on NVIDIA in Settings.</text>
 </svg>
